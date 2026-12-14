@@ -497,9 +497,9 @@
 
   .explain {
     margin-top: 32px;
-    padding: 24px;
-    border-left: 2px solid var(--border);
     background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--border);
     display: none;
   }
 
@@ -514,26 +514,101 @@
   }
 
   .explain.correct {
-    border-color: var(--success);
+    border-left-color: var(--success);
   }
 
   .explain.wrong {
-    border-color: var(--error);
+    border-left-color: var(--error);
   }
 
   .explain-label {
-    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 12px;
+    color: var(--text);
   }
 
-  .explain-text {
+  .explain-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .explain-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 16px 20px;
+  }
+
+  .explain-item + .explain-item {
+    border-top: 1px solid var(--border);
+  }
+
+  .explain-item.correct {
+    background: rgba(0, 200, 83, 0.04);
+  }
+
+  .explain-badge {
+    font-family: 'Geist', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 7px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .explain-item.correct .explain-badge {
+    color: var(--success);
+    border-color: rgba(0, 200, 83, 0.35);
+    background: rgba(0, 200, 83, 0.08);
+  }
+
+  .explain-item.wrong .explain-badge {
+    color: #ff5c72;
+    border-color: rgba(255, 23, 68, 0.35);
+    background: rgba(255, 23, 68, 0.07);
+  }
+
+  .explain-content {
+    min-width: 0;
+  }
+
+  .explain-letters {
+    display: block;
+    font-family: 'Geist', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  .explain-item.correct .explain-letters {
+    color: var(--success);
+  }
+
+  .explain-item.wrong .explain-letters {
+    color: #ff5c72;
+  }
+
+  .explain-desc {
     font-size: 14px;
     line-height: 1.7;
-    color: var(--text-muted);
+    color: #d4d4d4;
   }
 
   .nav {
@@ -786,7 +861,6 @@
 
     .explain {
       margin-top: 20px;
-      padding: 20px;
     }
 
     .keyboard-hint {
@@ -913,11 +987,19 @@
     }
 
     .explain {
-      padding: 16px;
       margin-top: 16px;
     }
 
-    .explain-text {
+    .explain-label {
+      padding: 11px 16px;
+    }
+
+    .explain-item {
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .explain-desc {
       font-size: 13px;
     }
 
@@ -2198,28 +2280,30 @@ function goToQuestion(idx) {
 
 function getDynamicExplain(q, order) {
   const letters = ['A', 'B', 'C', 'D', 'E'];
-  // Mapping: original index (0-3) -> display letter (A-D)
   const origToDisplay = {};
   order.forEach((origIdx, displayIdx) => {
     origToDisplay[origIdx] = letters[displayIdx];
   });
 
-  let explain = q.explain;
+  return q.explain.split(/<br\s*\/?>/i).map(part => {
+    const match = part.match(/^<strong>(.*?)\s*\((Benar|Salah)\):<\/strong>\s*(.*)$/i);
+    if (!match) return `<p class="explain-desc">${part}</p>`;
 
-  // Parse each <strong>...</strong> block and replace letters inside
-  // Pattern matches: <strong>content (Benar/Salah):</strong>
-  explain = explain.replace(/<strong>(.*?)\s*\((Benar|Salah)\):<\/strong>/g, (match, content, status) => {
-    // Split content by comma to get individual letters
-    const letterList = content.split(',').map(s => s.trim());
-    // Replace each letter with its display equivalent
-    const newLetters = letterList.map(origLetter => {
+    const [, content, status, text] = match;
+    const mappedLetters = content.split(',').map(s => s.trim()).map(origLetter => {
       const origIdx = origLetter.charCodeAt(0) - 65;
       return origToDisplay[origIdx] || origLetter;
-    });
-    return `<strong>${newLetters.join(', ')} (${status}):</strong>`;
-  });
+    }).sort().join(', ');
+    const itemClass = status.toLowerCase() === 'benar' ? 'correct' : 'wrong';
 
-  return explain;
+    return `<div class="explain-item ${itemClass}">
+      <span class="explain-badge">${status}</span>
+      <div class="explain-content">
+        <span class="explain-letters">${mappedLetters}</span>
+        <p class="explain-desc">${text}</p>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function renderQuiz() {
@@ -2256,7 +2340,7 @@ function renderQuiz() {
       <div class="options">${optsHtml}</div>
       <div class="explain ${userAns !== undefined ? 'show' : ''} ${explainClass}">
         <div class="explain-label">Analisis Opsi</div>
-        <div class="explain-text">${userAns !== undefined ? getDynamicExplain(q, order) : ''}</div>
+        ${userAns !== undefined ? getDynamicExplain(q, order) : ''}
       </div>
     </div>
     <div class="nav">
