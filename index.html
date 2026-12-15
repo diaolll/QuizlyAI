@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quiz — Machine Learning</title>
+<title>Quiz — Manajemen Kualitas Perangkat Lunak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
@@ -36,6 +36,7 @@
     min-height: 100vh;
     padding: clamp(16px, 4vw, 40px) clamp(12px, 3vw, 20px);
     line-height: 1.6;
+    overflow-x: hidden;
   }
 
   .app {
@@ -68,180 +69,70 @@
     margin-bottom: clamp(10px, 2.5vw, 14px);
   }
 
-  .mode-select {
-    position: relative;
-    flex-shrink: 0;
-  }
-
-  .mode-trigger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 44px;
-    min-width: 0;
-    padding: 10px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0;
-    color: var(--text);
-    font-family: 'Geist', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .mode-select .mode-trigger:hover {
-    background: var(--border-light);
-    border-color: var(--border-light);
-  }
-
-  .mode-select.open .mode-trigger {
-    background: var(--surface-light);
-    border-color: var(--accent);
-  }
-
-  .mode-trigger-main,
-  .mode-trigger-side {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-  }
-
-  .mode-trigger-main {
-    gap: 8px;
-  }
-
-  .mode-trigger-side {
-    gap: 12px;
-  }
-
-  .mode-trigger-label {
-    white-space: nowrap;
-  }
-
-  .mode-trigger-count {
-    padding-left: 12px;
-    border-left: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    white-space: nowrap;
-  }
-
-  .mode-chevron {
-    color: var(--text-muted);
-    transition: transform 0.2s ease, color 0.2s ease;
-    flex-shrink: 0;
-  }
-
-  .mode-select.open .mode-chevron {
-    transform: rotate(180deg);
-    color: var(--accent);
-  }
-
-  .mode-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 50;
-    width: 264px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
-  }
-
-  .mode-select.open .mode-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .mode-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    padding: 13px 16px;
-    background: var(--surface);
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    color: var(--text);
-    font-family: 'Geist', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-  }
-
-  .mode-option:last-child {
-    border-bottom: 0;
-  }
-
-  .mode-menu .mode-option:hover {
-    background: var(--border-light);
-  }
-
-  .mode-option-main {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  .mode-option-title {
-    font-family: 'Geist', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--text);
-  }
-
-  .mode-option-meta {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-muted);
-    letter-spacing: 0.2px;
-  }
-
-  .mode-option.selected {
-    background: var(--surface-light);
-    box-shadow: inset 2px 0 0 var(--accent);
-  }
-
-  .mode-option.selected .mode-option-title {
-    color: var(--accent);
-  }
-
   .header h1 {
     font-family: 'Geist', sans-serif;
-    font-size: clamp(28px, 6vw, 56px);
+    font-size: clamp(28px, 5vw, 50px);
     font-weight: 300;
     line-height: 1.1;
-    margin-bottom: clamp(12px, 3vw, 16px);
+    margin-bottom: clamp(8px, 2vw, 12px);
     letter-spacing: clamp(-1.5px, -0.3vw, -2px);
+    text-wrap: balance;
   }
 
   .header h1 span {
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 600;
+  }
+
+  .header-subtitle {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 11px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sound-btn:hover:not(:disabled) {
+    background: var(--surface);
+    border-color: var(--border-light);
+    color: var(--text);
+  }
+
+  .sound-btn.on {
+    color: var(--accent);
+    border-color: rgba(255, 61, 0, 0.35);
+  }
+
+  .sound-btn:not(.on) .sound-wave {
+    opacity: 0;
+  }
+
+  .sound-icon {
+    flex-shrink: 0;
+  }
+
+  .sound-wave {
+    transition: opacity 0.2s ease;
   }
 
   .stats-bar {
@@ -275,9 +166,23 @@
     letter-spacing: -1px;
   }
 
+  .stat-value.bump {
+    animation: statBump .32s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  @keyframes statBump {
+    0% { transform: translateY(3px); opacity: .45; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
   .stat-value.accent {
     color: var(--accent);
     font-weight: 700;
+  }
+
+  .stat-denom {
+    font-size: 16px;
+    color: var(--text-muted);
   }
 
   .progress-section {
@@ -311,19 +216,73 @@
     transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .nav-wrap {
+    margin-bottom: clamp(24px, 5vw, 40px);
+  }
+
+  .nav-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .nav-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .nav-legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .nav-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-dot {
+    width: 6px;
+    height: 6px;
+    display: inline-block;
+    background: var(--border-light);
+  }
+
+  .legend-dot.current {
+    background: var(--accent);
+  }
+
+  .legend-dot.correct {
+    background: var(--success);
+  }
+
+  .legend-dot.wrong {
+    background: var(--error);
+  }
+
   .question-nav {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
     gap: 2px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-bottom: clamp(24px, 5vw, 40px);
   }
 
   .nav-dot {
     aspect-ratio: 1;
     min-height: 36px;
     background: var(--surface);
+    border: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -338,16 +297,19 @@
 
   .nav-dot:hover {
     background: var(--surface-light);
+    border-color: var(--border-light);
   }
 
   .nav-dot.current {
     background: var(--accent);
+    border-color: var(--accent);
     color: var(--bg);
   }
 
   .nav-dot.answered {
-    background: var(--surface-light);
-    color: var(--text);
+    background: rgba(0, 200, 83, 0.12);
+    border-color: rgba(0, 200, 83, 0.4);
+    color: #55e08a;
   }
 
   .nav-dot.answered.current {
@@ -355,8 +317,9 @@
   }
 
   .nav-dot.wrong {
-    background: var(--error);
-    color: var(--bg);
+    background: rgba(255, 23, 68, 0.12);
+    border-color: rgba(255, 23, 68, 0.4);
+    color: #ff5c72;
   }
 
   .card {
@@ -364,6 +327,15 @@
     border: 1px solid var(--border);
     padding: 40px;
     margin-bottom: 24px;
+  }
+
+  .card.is-entering {
+    animation: cardIn .4s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .card-header {
@@ -401,7 +373,6 @@
     height: auto;
     margin: clamp(16px, 3vw, 24px) 0;
     border: 1px solid var(--border);
-    border-radius: 8px;
   }
 
   .options {
@@ -655,35 +626,46 @@
     border-color: var(--accent-hover);
   }
 
-  .sound-toggle {
-    display: flex;
+  button.magnetic {
+    transform: translate(var(--mx, 0px), var(--my, 0px));
+    transition:
+      transform .35s cubic-bezier(.16, 1, .3, 1),
+      background-color .2s ease,
+      border-color .2s ease,
+      opacity .2s ease;
+    will-change: transform;
+  }
+
+  .btn-label {
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    cursor: pointer;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
+    transform: translate(var(--lx, 0px), var(--ly, 0px));
+    transition: transform .35s cubic-bezier(.16, 1, .3, 1);
+    will-change: transform;
   }
 
-  .sound-toggle .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--border-light);
-    transition: background 0.2s ease;
+  .btn-arrow {
+    display: inline-block;
+    transition: transform .28s cubic-bezier(.16, 1, .3, 1);
   }
 
-  .sound-toggle.on .dot {
-    background: var(--accent);
+  button:hover .btn-arrow {
+    transform: translateX(2px);
   }
 
   .result {
     text-align: center;
     padding: clamp(32px, 8vw, 60px) clamp(20px, 5vw, 40px);
+  }
+
+  .result.is-entering {
+    animation: resultIn .5s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  @keyframes resultIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .result-brand {
@@ -705,17 +687,43 @@
     letter-spacing: -1.5px;
   }
 
-  .result .score {
+  .score-ring {
+    width: clamp(160px, 28vw, 210px);
+    aspect-ratio: 1;
+    margin: clamp(20px, 5vw, 28px) auto clamp(24px, 6vw, 32px);
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) var(--score-pct, 0%), var(--border) 0);
+  }
+
+  .score-ring::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+
+  .score-ring-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
     font-family: 'Geist', sans-serif;
-    font-size: clamp(48px, 12vw, 120px);
+  }
+
+  #scoreText {
+    font-size: clamp(44px, 10vw, 64px);
     font-weight: 700;
     color: var(--accent);
     line-height: 1;
-    margin: clamp(24px, 6vw, 32px) 0;
   }
 
   .score-label {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-muted);
     font-weight: 400;
   }
@@ -765,6 +773,15 @@
     line-height: 1.7;
     max-width: 480px;
     margin: 0 auto 40px;
+  }
+
+  .result-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .result-actions button {
+    min-width: 0;
   }
 
   .hidden {
@@ -829,7 +846,7 @@
       margin-bottom: 24px;
     }
 
-    .question-nav {
+    .nav-wrap {
       margin-bottom: 24px;
     }
 
@@ -899,17 +916,46 @@
   }
 
   @media (max-width: 640px) {
-    .mode-menu {
-      width: min(280px, calc(100vw - 40px));
-    }
-
     .stats-bar {
-      grid-template-columns: 1fr;
-      gap: 2px;
+      gap: 1px;
     }
 
     .stat {
-      padding: 14px 16px;
+      padding: 12px 6px;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    .stat-denom {
+      font-size: 11px;
+    }
+
+    .question-nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 2px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .question-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-dot {
+      flex: 0 0 34px;
+      min-height: 34px;
+      aspect-ratio: auto;
     }
 
     .nav {
@@ -940,23 +986,20 @@
 
   @media (max-width: 480px) {
     .header-top {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .mode-select {
-      width: 100%;
+    .sound-label {
+      display: none;
     }
 
-    .mode-trigger {
-      width: 100%;
+    .sound-btn {
+      padding: 8px 10px;
     }
 
-    .mode-menu {
-      left: 0;
-      right: 0;
-      width: 100%;
+    .nav-legend {
+      gap: 8px;
+      font-size: 8px;
     }
 
     .card {
@@ -1057,8 +1100,18 @@
 
   @media (prefers-reduced-motion: reduce) {
     .option.wrong,
-    .option.correct {
+    .option.correct,
+    .card.is-entering,
+    .result.is-entering,
+    .stat-value.bump {
       animation: none;
+    }
+
+    button.magnetic,
+    .btn-label,
+    .btn-arrow {
+      transition: none;
+      transform: none;
     }
   }
 </style>
@@ -1068,42 +1121,24 @@
 
   <header class="header">
     <div class="header-top">
-      <div class="header-brand">ML — Machine Learning</div>
-      <div class="mode-select" id="modeSwitch">
-        <button type="button" class="mode-trigger" id="modeTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="modeMenu" onclick="toggleModeMenu(event)">
-          <span class="mode-trigger-main">
-            <span class="mode-trigger-label" id="modeTriggerLabel">Quiz Version</span>
-          </span>
-          <span class="mode-trigger-side">
-            <span class="mode-trigger-count" id="modeTriggerCount">25 Soal</span>
-            <svg class="mode-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </span>
-        </button>
-        <div class="mode-menu" id="modeMenu" role="listbox" aria-label="Versi soal">
-          <button type="button" class="mode-option selected" role="option" aria-selected="true" data-version="quiz" onclick="selectVersion('quiz')">
-            <span class="mode-option-main">
-              <span class="mode-option-title">Quiz Version</span>
-              <span class="mode-option-meta">25 soal quiz sebelumnya</span>
-            </span>
-          </button>
-          <button type="button" class="mode-option" role="option" aria-selected="false" data-version="prediction" onclick="selectVersion('prediction')">
-            <span class="mode-option-main">
-              <span class="mode-option-title">Prediction Version</span>
-              <span class="mode-option-meta">53 soal prediksi UAS</span>
-            </span>
-          </button>
-        </div>
-      </div>
+      <div class="header-brand">SQA — Manajemen Kualitas</div>
+      <button type="button" class="sound-btn on" id="soundToggle" onclick="toggleSound()" aria-pressed="true" aria-label="Matikan suara">
+        <svg class="sound-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="sound-label" id="soundToggleLabel">Suara On</span>
+      </button>
     </div>
-    <h1>Machine <span>Learning</span></h1>
+    <h1>Manajemen <span>Kualitas Perangkat Lunak</span></h1>
+    <p class="header-subtitle">SQA &amp; SCM — 40 soal</p>
   </header>
 
   <div class="stats-bar">
     <div class="stat">
       <div class="stat-label">Soal</div>
-      <div class="stat-value" id="currentStat">1<span style="font-size: 16px; color: var(--text-muted);">/25</span></div>
+      <div class="stat-value" id="currentStat">1<span class="stat-denom">/40</span></div>
     </div>
     <div class="stat">
       <div class="stat-label">Skor</div>
@@ -1118,29 +1153,35 @@
   <div class="progress-section">
     <div class="progress-info">
       <span class="progress-label" id="progressLabel">Kemajuan</span>
-      <div style="display:flex; align-items:center; gap:20px;">
-        <div class="sound-toggle on" id="soundToggle" onclick="toggleSound()">
-          <span class="dot"></span>
-          <span id="soundToggleLabel">Suara On</span>
-        </div>
-        <span class="progress-label" id="progressPercent">0%</span>
-      </div>
+      <span class="progress-label" id="progressPercent">0%</span>
     </div>
     <div class="progress-track">
       <div class="progress-bar" id="progressFill"></div>
     </div>
   </div>
 
-  <div class="question-nav" id="questionNav"></div>
+  <div class="nav-wrap">
+    <div class="nav-meta">
+      <span class="nav-title">Peta Soal</span>
+      <div class="nav-legend">
+        <span><i class="legend-dot current"></i>Sekarang</span>
+        <span><i class="legend-dot correct"></i>Benar</span>
+        <span><i class="legend-dot wrong"></i>Salah</span>
+      </div>
+    </div>
+    <div class="question-nav" id="questionNav"></div>
+  </div>
 
   <div id="quizArea"></div>
 
   <div id="resultArea" class="card result hidden">
-    <div class="result-brand" id="resultVersion">Quiz Version — Hasil Kuis</div>
+    <div class="result-brand" id="resultVersion">Manajemen Kualitas — Hasil Kuis</div>
     <h2 id="resultTitle">Selesai</h2>
-    <div class="score">
-      <span id="scoreText">0</span>
-      <span class="score-label" id="resultTotal">/ 25</span>
+    <div class="score-ring" id="scoreRing">
+      <div class="score-ring-inner">
+        <span id="scoreText">0</span>
+        <span class="score-label" id="resultTotal">/ 40</span>
+      </div>
     </div>
     <p class="result-message" id="resultDesc"></p>
 
@@ -1159,8 +1200,9 @@
       </div>
     </div>
 
-    <div class="nav" style="justify-content: center;">
-      <button class="primary" onclick="restartQuiz()">Ulangi Kuis</button>
+    <div class="nav result-actions">
+      <button class="secondary hidden" id="reviewWrongBtn" onclick="reviewWrongAnswers()">Review Jawaban Salah</button>
+      <button class="primary magnetic" onclick="restartQuiz()"><span class="btn-label">Ulangi Kuis</span></button>
     </div>
   </div>
 
@@ -1169,973 +1211,540 @@
 <script>
 const QUIZ_QUESTIONS = [
   {
-    q: "Jika sebuah CNN menggunakan terlalu banyak pooling secara berulang, apa dampak yang mungkin terjadi?",
+    q: "Jika serangkaian pengujian tidak menemukan error, kesimpulan apa yang paling tepat?",
     opts: [
-      "Model selalu menghasilkan akurasi lebih tinggi.",
-      "Model tidak membutuhkan convolutional layer lagi.",
-      "Jumlah data training meningkat secara otomatis.",
-      "Ukuran feature map semakin besar.",
-      "Informasi spasial penting dapat hilang karena dimensi feature map terlalu kecil."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Pooling berulang terus memperkecil dimensi feature map sehingga detail dan informasi spasial penting bisa hilang.<br><strong>A, B, C, D (Salah):</strong> Akurasi tidak otomatis naik, convolutional layer tetap dibutuhkan, data training tidak bertambah, dan feature map justru mengecil, bukan membesar."
-  },
-  {
-    q: "Apa yang membedakan Deep Learning dari Machine Learning tradisional?",
-    opts: [
-      "Deep Learning hanya dapat digunakan untuk data numerik.",
-      "Deep Learning tidak membutuhkan data pelatihan.",
-      "Deep Learning selalu menghasilkan akurasi 100%.",
-      "Deep Learning hanya dapat digunakan untuk klasifikasi.",
-      "Deep Learning menggunakan jaringan saraf dengan banyak lapisan untuk mempelajari representasi fitur secara otomatis."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Deep Learning memakai jaringan saraf berlapis banyak yang mempelajari representasi fitur secara otomatis dari data mentah.<br><strong>A, B, C, D (Salah):</strong> Deep Learning tetap butuh data, tidak menjamin akurasi 100%, tidak hanya untuk klasifikasi, dan tidak hanya untuk data numerik."
-  },
-  {
-    q: "Apa yang dimaksud dengan Epoch dalam proses pelatihan Deep Learning?",
-    opts: [
-      "Satu kali proses melewatkan seluruh data training melalui model.",
-      "Proses mengubah data training menjadi data testing.",
-      "Jumlah fitur yang digunakan dalam dataset.",
-      "Jumlah neuron dalam satu hidden layer yang menggunakan deep learning.",
-      "Jumlah input, hidden, dan hidden layer dalam neural network ataupun deep learning."
+      "Tidak ada error yang terdeteksi pada pengujian tersebut, tetapi software belum tentu bebas defect.",
+      "Software sudah pasti bebas dari seluruh defect.",
+      "Pengujian tidak perlu dilanjutkan karena kualitas sudah terjamin.",
+      "Semua test case yang digunakan pasti tidak efektif.",
+      "Sistem otomatis tervalidasi sepenuhnya."
     ],
     correct: 0,
-    explain: "<strong>A (Benar):</strong> Epoch adalah satu kali putaran penuh melewatkan seluruh data training melalui model.<br><strong>B, C, D, E (Salah):</strong> Epoch bukan proses konversi data, bukan jumlah fitur, bukan jumlah neuron, dan bukan jumlah layer."
+    explain: "<strong>A (Benar):</strong> Pengujian hanya dapat menunjukkan adanya error yang terdeteksi; tidak menemukan error bukan bukti software bebas defect.<br><strong>B, C, D, E (Salah):</strong> Software belum tentu bebas defect, pengujian tetap perlu dilanjutkan, test case belum tentu tidak efektif, dan sistem belum tentu tervalidasi sepenuhnya."
   },
   {
-    q: "Suatu model klasifikasi biner menghasilkan Confusion Matrix dengan rincian TP = 45, FP = 15, FN = 10, dan TN = 30. Berapakah nilai Presisi model?",
+    q: "Teknik yang menganalisis kode sumber tanpa menjalankan program untuk menemukan potensi kesalahan disebut...",
     opts: [
-      "0.90.",
-      "0.75.",
-      "0.45.",
-      "0.82.",
-      "0.60."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Precision = TP / (TP + FP) = 45 / (45 + 15) = 0,75.<br><strong>A, C, D, E (Salah):</strong> Nilai-nilai lain tidak sesuai dengan hasil perhitungan rumus presisi tersebut."
-  },
-  {
-    q: "Apa yang dimaksud dengan Overfitting dalam Deep Learning?",
-    opts: [
-      "Model tidak dapat melakukan proses training.",
-      "Model memiliki performa sama baik pada data training dan testing.",
-      "Model memiliki performa baik pada data training, tetapi buruk pada data baru.",
-      "Model memiliki performa baik pada data baru, tetapi buruk pada data training.",
-      "Model memiliki performa buruk pada data training dan testing."
+      "Dynamic testing",
+      "Regression testing",
+      "Static analysis",
+      "Beta testing",
+      "Stress testing"
     ],
     correct: 2,
-    explain: "<strong>C (Benar):</strong> Overfitting terjadi saat model menghafal data training sehingga performanya bagus di training tetapi buruk pada data baru.<br><strong>A, B, D, E (Salah):</strong> Overfitting bukan kegagalan training, bukan performa seimbang, bukan kebalikannya, dan bukan performa buruk di keduanya."
+    explain: "<strong>C (Benar):</strong> Static analysis memeriksa kode tanpa mengeksekusi program.<br><strong>A, B, D, E (Salah):</strong> Dynamic, regression, beta, dan stress testing melibatkan eksekusi program atau skenario penggunaan, bukan analisis statis."
   },
   {
-    q: "Dalam CNN, apa yang dimaksud dengan Kernel atau Filter?",
+    q: "Pernyataan building the product right paling tepat menggambarkan...",
     opts: [
-      "Algoritma untuk mengoptimalkan learning rate.",
-      "Matriks kecil yang bergerak pada input untuk mendeteksi pola atau fitur tertentu.",
-      "Lapisan yang digunakan untuk menyimpan hasil prediksi.",
-      "Fungsi untuk menghitung akurasi model.",
-      "Kumpulan data yang digunakan untuk pelatihan dan pengujian model dalam deep learning."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Kernel atau filter adalah matriks kecil yang bergeser pada input untuk mendeteksi pola atau fitur tertentu.<br><strong>A, C, D, E (Salah):</strong> Kernel bukan optimizer, bukan lapisan penyimpan prediksi, bukan fungsi akurasi, dan bukan kumpulan dataset."
-  },
-  {
-    q: "Seorang peneliti ingin mengembangkan sistem pengenalan objek dari gambar CCTV dan sistem prediksi jumlah pengunjung berdasarkan data historis per jam. Kombinasi algoritma manakah yang paling sesuai?",
-    opts: [
-      "CNN untuk kedua tugas karena seluruh data dapat dianggap sebagai gambar.",
-      "LSTM untuk kedua tugas karena seluruh data memiliki pola.",
-      "CNN untuk pengenalan objek dan LSTM untuk prediksi jumlah pengunjung.",
-      "LSTM untuk pengenalan objek dan CNN untuk prediksi jumlah pengunjung.",
-      "Keduanya menggunakan algoritma K-Means."
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Pengenalan objek dari gambar CCTV cocok dengan CNN, sedangkan prediksi jumlah pengunjung per jam adalah data sekuensial yang cocok dengan LSTM.<br><strong>A, B, D, E (Salah):</strong> CNN tidak ideal untuk deret waktu, LSTM tidak ideal untuk gambar, dan K-Means bukan algoritma untuk tugas supervised tersebut."
-  },
-  {
-    q: "Dalam kasus prediksi harga saham berdasarkan data historis harian, arsitektur Deep Learning manakah yang paling sesuai untuk mempelajari pola temporal?",
-    opts: [
-      "Decision Tree.",
-      "CNN yang hanya menggunakan filter spasial.",
-      "K-Means.",
-      "Naive Bayes.",
-      "LSTM."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> LSTM dirancang untuk mempelajari dependensi temporal pada data historis berurutan seperti harga saham harian.<br><strong>A, B, C, D (Salah):</strong> Decision Tree, CNN spasial, K-Means, dan Naive Bayes bukan pilihan terbaik untuk pola temporal berurutan."
-  },
-  {
-    q: "Apa fungsi Cell State dalam arsitektur LSTM?",
-    opts: [
-      "Mengubah data sekuensial menjadi gambar.",
-      "Mengukur akurasi model pada data testing.",
-      "Menghitung jumlah neuron pada hidden layer.",
-      "Menghapus seluruh informasi dari timestep sebelumnya.",
-      "Menyimpan dan membawa informasi sepanjang urutan pemrosesan."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Cell state berperan sebagai memori yang menyimpan dan membawa informasi sepanjang urutan pemrosesan.<br><strong>A, B, C, D (Salah):</strong> Cell state tidak mengubah data menjadi gambar, tidak mengukur akurasi, tidak menghitung neuron, dan tidak menghapus seluruh informasi."
-  },
-  {
-    q: "Dalam evaluasi clustering, sebuah titik data memperoleh Silhouette Score sebesar -0,55. Apa makna nilai negatif tersebut?",
-    opts: [
-      "Struktur klaster memiliki pemisahan yang sempurna dan sangat optimal.",
-      "Jumlah klaster (k) yang digunakan sudah pasti merupakan jumlah terbaik.",
-      "Algoritma clustering gagal memproses jarak Euclidean pada data tersebut.",
-      "Titik data tersebut kemungkinan salah ditempatkan.",
-      "Titik data tersebut berada tepat di pusat centroid klasternya sendiri."
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> Silhouette negatif berarti titik data lebih dekat ke cluster lain sehingga kemungkinan salah ditempatkan.<br><strong>A, B, C, E (Salah):</strong> Nilai negatif bukan tanda pemisahan sempurna, k optimal, kegagalan jarak, atau titik berada di pusat centroid."
-  },
-  {
-    q: "Apa fungsi utama dari Activation Function dalam neural network?",
-    opts: [
-      "Memperkenalkan sifat non-linearitas ke dalam jaringan saraf.",
-      "Mengurangi jumlah data pelatihan, validasi, dan pengujian dalam neural network.",
-      "Menghentikan proses training dan testing.",
-      "Mengubah data menjadi format gambar.",
-      "Menghapus seluruh bobot pada neural network pada input, hidden, dan output layer."
+      "Verification",
+      "Validation",
+      "Configuration management",
+      "Project scheduling",
+      "Risk mitigation"
     ],
     correct: 0,
-    explain: "<strong>A (Benar):</strong> Activation function memperkenalkan non-linearitas sehingga jaringan dapat mempelajari pola yang kompleks.<br><strong>B, C, D, E (Salah):</strong> Activation function tidak mengurangi data, tidak menghentikan training, tidak mengubah format gambar, dan tidak menghapus bobot."
+    explain: "<strong>A (Benar):</strong> Verification menjawab apakah produk dibangun dengan benar sesuai spesifikasi.<br><strong>B, C, D, E (Salah):</strong> Validation berkaitan dengan kebutuhan pengguna; SCM, penjadwalan, dan mitigasi risiko bukan istilah untuk building the product right."
   },
   {
-    q: "Apa fungsi Forget Gate pada arsitektur LSTM?",
+    q: "Apa tujuan utama penggunaan metrik dalam rekayasa perangkat lunak?",
     opts: [
-      "Menghitung jumlah layer pada jaringan.",
-      "Menghapus seluruh informasi dari memory cell.",
-      "Menghasilkan label klasifikasi secara langsung.",
-      "Menentukan informasi mana dari cell state sebelumnya yang perlu dipertahankan atau dilupakan.",
-      "Mengubah input menjadi gambar."
+      "Menghapus seluruh kebutuhan pengujian.",
+      "Menentukan bahasa pemrograman secara otomatis.",
+      "Menggantikan seluruh aktivitas review.",
+      "Mengukur dan meningkatkan kualitas software.",
+      "Memastikan proyek selalu selesai tepat waktu tanpa risiko."
     ],
     correct: 3,
-    explain: "<strong>D (Benar):</strong> Forget gate menentukan informasi dari cell state sebelumnya yang perlu dipertahankan atau dilupakan.<br><strong>A, B, C, E (Salah):</strong> Forget gate tidak menghitung layer, tidak menghapus semua memori, tidak menghasilkan label, dan tidak mengubah input menjadi gambar."
+    explain: "<strong>D (Benar):</strong> Metrik dipakai untuk mengukur dan meningkatkan kualitas software.<br><strong>A, B, C, E (Salah):</strong> Metrik tidak menghapus pengujian, tidak memilih bahasa otomatis, tidak menggantikan review, dan tidak menjamin proyek bebas risiko."
   },
   {
-    q: "Dalam arsitektur LSTM, terdapat tiga gate utama. Manakah kombinasi yang benar?",
+    q: "Error density paling tepat didefinisikan sebagai...",
     opts: [
-      "Forget Gate, Kernel Gate, Memory Gate.",
-      "Update Gate, Filter Gate, Output Gate.",
-      "Convolution Gate, Pooling Gate, Output Gate.",
-      "Input Gate, Hidden Gate, Activation Gate.",
-      "Input Gate, Output Gate, Forget Gate."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Tiga gate utama LSTM adalah input gate, output gate, dan forget gate.<br><strong>A, B, C, D (Salah):</strong> Kombinasi gate pada opsi lain tidak sesuai dengan arsitektur standar LSTM."
-  },
-  {
-    q: "Anda menguji K-Means dengan hasil DBI: k = 2 sebesar 1,32; k = 3 sebesar 0,48; k = 4 sebesar 0,85; dan k = 5 sebesar 1,10. Berdasarkan DBI, jumlah klaster mana yang paling optimal?",
-    opts: [
-      "k = 4, karena nilainya paling mendekati angka (1,00).",
-      "Semua nilai k sama baiknya karena DBI tidak mengukur kualitas pemisahan kluster.",
-      "k = 5, karena jumlah klaster terbanyak selalu menghasilkan segmentasi terbaik.",
-      "k = 3, karena memiliki nilai DBI paling kecil (0,48).",
-      "k = 2, karena memiliki nilai DBI paling besar."
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> DBI semakin kecil semakin baik; k = 3 memiliki nilai terkecil (0,48) sehingga paling optimal.<br><strong>A, B, C, E (Salah):</strong> DBI justru mengukur kualitas pemisahan, nilai besar tidak lebih baik, dan jumlah cluster terbanyak tidak menjamin hasil terbaik."
-  },
-  {
-    q: "Apa fungsi utama Convolutional Neural Network (CNN)?",
-    opts: [
-      "Mengelola transaksi dalam database.",
-      "Melakukan pengolahan dan ekstraksi fitur dari data, khususnya gambar.",
-      "Menghitung hubungan korelasi antarvariabel.",
-      "Mengubah data teks menjadi data numerik secara otomatis tanpa preprocessing.",
-      "Mengolah data sekuensial berdasarkan urutan waktu."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> CNN berfungsi mengolah dan mengekstraksi fitur dari data, terutama gambar.<br><strong>A, C, D, E (Salah):</strong> CNN bukan pengelola transaksi database, bukan penghitung korelasi, bukan konverter teks otomatis, dan bukan pengolah data sekuensial waktu."
-  },
-  {
-    q: "Dalam CNN, apa fungsi utama dari Convolutional Layer?",
-    opts: [
-      "Mengurangi ukuran dataset dari proses preprocessing.",
-      "Mengubah hasil prediksi menjadi label.",
-      "Mengekstraksi fitur menggunakan filter atau kernel.",
-      "Menghapus noise dari seluruh data secara otomatis.",
-      "Menghentikan proses pembelajaran."
+      "Jumlah fitur per modul.",
+      "Jumlah baris kode per file.",
+      "Jumlah error per KLOC.",
+      "Jumlah penguji per proyek.",
+      "Jumlah defect yang diperbaiki per hari."
     ],
     correct: 2,
-    explain: "<strong>C (Benar):</strong> Convolutional layer mengekstraksi fitur menggunakan filter atau kernel yang bergeser pada input.<br><strong>A, B, D, E (Salah):</strong> Layer ini tidak mengurangi dataset, tidak mengubah prediksi menjadi label, tidak menghapus noise otomatis, dan tidak menghentikan pembelajaran."
+    explain: "<strong>C (Benar):</strong> Error density adalah jumlah error per KLOC.<br><strong>A, B, D, E (Salah):</strong> Fitur per modul, baris per file, penguji per proyek, dan perbaikan per hari bukan definisi error density."
   },
   {
-    q: "Apa yang dimaksud dengan Stride dalam Convolutional Layer?",
+    q: "Metrik yang digunakan untuk memantau dan mengendalikan progres, jadwal, serta biaya proyek termasuk...",
     opts: [
-      "Jumlah filter yang digunakan dalam CNN.",
-      "Ukuran gambar yang digunakan sebagai input.",
-      "Jumlah epoch dalam proses training.",
-      "Jarak pergeseran kernel pada setiap langkah operasi konvolusi.",
-      "Jumlah neuron pada output layer."
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> Stride adalah jarak pergeseran kernel pada setiap langkah operasi konvolusi.<br><strong>A, B, C, E (Salah):</strong> Stride bukan jumlah filter, bukan ukuran gambar input, bukan jumlah epoch, dan bukan jumlah neuron output."
-  },
-  {
-    q: "Sebuah perusahaan ingin memprediksi permintaan produk berdasarkan data penjualan harian selama lima tahun terakhir. Mengapa LSTM dapat menjadi pilihan yang sesuai?",
-    opts: [
-      "Karena LSTM hanya dapat digunakan untuk data kategorikal.",
-      "Karena LSTM hanya membutuhkan satu data untuk melakukan prediksi.",
-      "Karena LSTM selalu lebih akurat dibandingkan algoritma lainnya.",
-      "Karena LSTM dapat mempelajari pola temporal dan hubungan antara data pada timestep yang berbeda.",
-      "Karena LSTM tidak membutuhkan preprocessing data."
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> LSTM dapat mempelajari pola temporal dan hubungan antartimestep pada data penjualan historis.<br><strong>A, B, C, E (Salah):</strong> LSTM tidak khusus data kategorikal, tidak hanya butuh satu data, tidak selalu paling akurat, dan tetap membutuhkan preprocessing."
-  },
-  {
-    q: "Mengapa LSTM dikembangkan sebagai pengembangan dari Recurrent Neural Network (RNN)?",
-    opts: [
-      "Untuk menghilangkan kebutuhan data training.",
-      "Untuk mempercepat proses konversi gambar menjadi teks.",
-      "Untuk mengurangi jumlah variabel dalam dataset.",
-      "Untuk mengatasi kesulitan mempelajari dependensi jangka panjang dan masalah vanishing gradient pada RNN.",
-      "Untuk menggantikan seluruh algoritma CNN."
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> LSTM dikembangkan untuk mengatasi dependensi jangka panjang dan vanishing gradient pada RNN.<br><strong>A, B, C, E (Salah):</strong> LSTM bukan untuk menghapus kebutuhan data, bukan konversi gambar ke teks, bukan pengurangan variabel, dan bukan pengganti semua CNN."
-  },
-  {
-    q: "Apa fungsi Loss Function dalam proses training neural network?",
-    opts: [
-      "Menentukan jumlah hidden layer secara otomatis.",
-      "Menghapus data yang memiliki nilai kosong.",
-      "Menghentikan proses pembelajaran setelah satu epoch dalam proses pelatihan.",
-      "Mengubah struktur dataset menjadi gambar.",
-      "Mengukur tingkat kesalahan antara hasil prediksi dan hasil aktualnya."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Loss function mengukur tingkat kesalahan antara prediksi dan nilai aktual selama training.<br><strong>A, B, C, D (Salah):</strong> Loss function tidak menentukan hidden layer, tidak menghapus data kosong, tidak menghentikan training setelah satu epoch, dan tidak mengubah dataset menjadi gambar."
-  },
-  {
-    q: "Apa fungsi Dropout dalam Deep Learning?",
-    opts: [
-      "Menambahkan neuron baru pada setiap iterasi.",
-      "Menonaktifkan sebagian neuron secara acak selama training.",
-      "Menghapus seluruh bobot model secara permanen.",
-      "Meningkatkan ukuran dataset secara otomatis yang akan digunakan pada proses training.",
-      "Mengubah model supervised learning menjadi unsupervised learning."
+      "Product metrics",
+      "Project metrics",
+      "Process metrics",
+      "Software failure metrics",
+      "Usability metrics"
     ],
     correct: 1,
-    explain: "<strong>B (Benar):</strong> Dropout menonaktifkan sebagian neuron secara acak selama training untuk mengurangi overfitting.<br><strong>A, C, D, E (Salah):</strong> Dropout tidak menambah neuron, tidak menghapus bobot permanen, tidak menambah dataset, dan tidak mengubah paradigma learning."
+    explain: "<strong>B (Benar):</strong> Project metrics memantau progres, jadwal, biaya, dan durasi proyek.<br><strong>A, C, D, E (Salah):</strong> Product metrics mengukur atribut produk, process metrics mengukur proses, failure metrics mengukur kegagalan, dan usability metrics mengukur kegunaan."
   },
   {
-    q: "Dalam model untuk mendeteksi kanker ganas, kesalahan paling fatal adalah pasien yang sebenarnya menderita kanker diprediksi sehat (False Negative). Metrik evaluasi mana yang paling diprioritaskan untuk dimaksimalkan?",
+    q: "Dalam SCM, tempat untuk menyimpan dan mengelola Software Configuration Items (SCIs) disebut...",
     opts: [
-      "F1-Score.",
-      "MSE.",
-      "Presisi.",
-      "Recall.",
-      "Akurasi."
+      "Baseline",
+      "SCM repository",
+      "Change request",
+      "Traceability matrix",
+      "Build server"
+    ],
+    correct: 1,
+    explain: "<strong>B (Benar):</strong> SCM repository menyimpan dan mengelola SCIs.<br><strong>A, C, D, E (Salah):</strong> Baseline adalah versi disetujui, change request adalah permintaan perubahan, traceability matrix melacak keterkaitan, dan build server menjalankan build."
+  },
+  {
+    q: "Kumpulan objek konfigurasi yang memiliki level revisi sama tetapi memiliki perbedaan kecil disebut...",
+    opts: [
+      "Baseline",
+      "Release",
+      "Branch",
+      "Variant",
+      "Patch"
     ],
     correct: 3,
-    explain: "<strong>D (Benar):</strong> Recall memaksimalkan penangkapan kasus positif sehingga meminimalkan False Negative yang fatal pada deteksi kanker.<br><strong>A, B, C, E (Salah):</strong> F1-Score, MSE, presisi, dan akurasi tidak sefokus recall dalam menekan False Negative."
+    explain: "<strong>D (Benar):</strong> Variant adalah objek dengan level revisi sama tetapi berbeda kecil.<br><strong>A, B, C, E (Salah):</strong> Baseline, release, branch, dan patch bukan definisi variant."
   },
   {
-    q: "Seorang data scientist memprediksi harga rumah dan menemukan nilai MSE (atau RMSE) jauh lebih tinggi dibandingkan MAE. Apa penyebab paling umum perbedaan mencolok tersebut?",
+    q: "Manakah yang termasuk atribut kualitas produk perangkat lunak?",
     opts: [
-      "Satuan pengukuran MAE menggunakan persentase sedangkan MSE menggunakan skala logaritmik.",
-      "Dataset memiliki beberapa kesalahan prediksi yang sangat besar (outlier), sehingga penaltinya membesar akibat proses pengkuadratan pada MSE.",
-      "Seluruh nilai prediksi model bernilai negatif.",
-      "Model mengalami underfitting secara merata di seluruh titik data.",
-      "Jumlah fitur yang digunakan lebih banyak daripada jumlah baris data."
+      "Jumlah rapat tim",
+      "Usability",
+      "Durasi sprint",
+      "Jumlah perubahan requirement",
+      "Biaya pengembangan"
     ],
     correct: 1,
-    explain: "<strong>B (Benar):</strong> MSE mengkuadratkan error sehingga outlier atau kesalahan besar mendapat penalti jauh lebih tinggi dibanding MAE.<br><strong>A, C, D, E (Salah):</strong> Perbedaan bukan soal satuan persen/log, prediksi negatif, underfitting merata, atau jumlah fitur."
+    explain: "<strong>B (Benar):</strong> Usability adalah atribut kualitas produk.<br><strong>A, C, D, E (Salah):</strong> Jumlah rapat, durasi sprint, perubahan requirement, dan biaya adalah ukuran proyek atau proses, bukan atribut kualitas produk."
   },
   {
-    q: "Apa fungsi data validation dalam pengembangan model?",
+    q: "Mekanisme check-out dalam SCM terutama berfungsi untuk...",
     opts: [
-      "Digunakan untuk memperbarui bobot model pada setiap iterasi seperti training set.",
-      "Digunakan sebagai pengganti seluruh training set.",
-      "Digunakan untuk meningkatkan jumlah gambar secara otomatis.",
-      "Digunakan hanya untuk menyimpan hasil prediksi akhir.",
-      "Digunakan untuk mengevaluasi model selama pengembangan dan membantu pemilihan hyperparameter."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Data validation mengevaluasi model selama pengembangan dan membantu pemilihan hyperparameter.<br><strong>A, B, C, D (Salah):</strong> Validation bukan untuk memperbarui bobot, bukan pengganti training set, bukan augmentasi gambar, dan bukan penyimpan prediksi akhir."
-  },
-  {
-    q: "Apa fungsi Pooling Layer dalam CNN?",
-    opts: [
-      "Memperbesar resolusi gambar.",
-      "Mengurangi dimensi feature map.",
-      "Mengubah CNN menjadi LSTM.",
-      "Menghitung nilai loss function.",
-      "Menambahkan jumlah neuron pada setiap layer."
+      "Menghapus seluruh versi lama.",
+      "Mengendalikan dan mengunci objek agar perubahan terkendali.",
+      "Menggabungkan semua branch tanpa review.",
+      "Membuat dokumentasi otomatis.",
+      "Menjalankan pengujian otomatis."
     ],
     correct: 1,
-    explain: "<strong>B (Benar):</strong> Pooling layer mengurangi dimensi feature map sehingga komputasi menjadi lebih ringan.<br><strong>A, C, D, E (Salah):</strong> Pooling tidak memperbesar resolusi, tidak mengubah CNN menjadi LSTM, tidak menghitung loss, dan tidak menambah neuron."
+    explain: "<strong>B (Benar):</strong> Check-out mengendalikan atau mengunci objek agar perubahan dilakukan secara terkendali.<br><strong>A, C, D, E (Salah):</strong> Check-out tidak menghapus versi lama, tidak menggabungkan branch tanpa review, tidak membuat dokumentasi otomatis, dan tidak menjalankan pengujian."
+  },
+  {
+    q: "Mengapa weighted errors digunakan dalam pengukuran kualitas?",
+    opts: [
+      "Karena semua error memiliki dampak yang sama.",
+      "Karena error hanya dihitung berdasarkan jumlah baris kode.",
+      "Karena error tidak perlu diklasifikasikan.",
+      "Karena tingkat kepentingan atau keparahan error berbeda-beda.",
+      "Karena hanya error kritis yang boleh dihitung."
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Weighted errors memberi bobot karena kepentingan atau keparahan error berbeda.<br><strong>A, B, C, E (Salah):</strong> Error tidak selalu berdampak sama, tidak hanya dihitung dari baris kode, tetap perlu diklasifikasi, dan bukan hanya error kritis yang dihitung."
+  },
+  {
+    q: "Pendekatan yang menekankan defect avoidance, spesifikasi formal, dan static verification adalah...",
+    opts: [
+      "Agile development",
+      "DevOps",
+      "Cleanroom software development",
+      "Extreme programming",
+      "Waterfall testing"
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Cleanroom menekankan defect avoidance, spesifikasi formal, dan static verification.<br><strong>A, B, D, E (Salah):</strong> Agile, DevOps, XP, dan waterfall testing bukan pendekatan yang secara khusus menekankan ketiga hal tersebut."
+  },
+  {
+    q: "Apa manfaat utama pengukuran dalam konteks kualitas software?",
+    opts: [
+      "Menjamin software bebas dari semua defect.",
+      "Membantu menilai kualitas software, proses, dan kinerja tim.",
+      "Menghilangkan kebutuhan verifikasi.",
+      "Menggantikan seluruh aktivitas pengujian.",
+      "Memastikan semua requirement tidak berubah."
+    ],
+    correct: 1,
+    explain: "<strong>B (Benar):</strong> Pengukuran membantu menilai kualitas software, proses, dan kinerja tim.<br><strong>A, C, D, E (Salah):</strong> Pengukuran tidak menjamin bebas defect, tidak menghilangkan verifikasi, tidak menggantikan pengujian, dan tidak memastikan requirement tetap."
+  },
+  {
+    q: "Error severity mengukur...",
+    opts: [
+      "Jumlah error per KLOC.",
+      "Frekuensi perubahan kode.",
+      "Kecepatan eksekusi program.",
+      "Tingkat keseriusan dampak suatu kesalahan.",
+      "Jumlah test case yang dijalankan."
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Error severity mengukur tingkat keseriusan dampak error.<br><strong>A, B, C, E (Salah):</strong> Error density, frekuensi perubahan, kecepatan eksekusi, dan jumlah test case bukan definisi severity."
+  },
+  {
+    q: "Sebuah defect tetap ada di kode, tetapi kondisi pemicunya tidak pernah terjadi karena batasan bisnis. Kondisi ini paling tepat disebut...",
+    opts: [
+      "Failure",
+      "Error",
+      "Defect yang tidak menyebabkan failure",
+      "Regression",
+      "Incident"
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Defect tetap ada, tetapi kondisi pemicunya tidak terjadi sehingga tidak menimbulkan failure.<br><strong>A, B, D, E (Salah):</strong> Failure adalah perilaku saat sistem berjalan, error adalah kesalahan manusia, regression adalah kemunculan kembali defect, dan incident adalah kejadian operasional."
+  },
+  {
+    q: "Selama pengembangan ditemukan 300 error, saat pemeliharaan ditemukan 100 error. Berapa DERE (Defect/Error Removal Efficiency)-nya?",
+    opts: [
+      "75%",
+      "25%",
+      "50%",
+      "80%",
+      "100%"
+    ],
+    correct: 0,
+    explain: "<strong>A (Benar):</strong> DERE = 300 / (300 + 100) x 100% = 75%.<br><strong>B, C, D, E (Salah):</strong> 25%, 50%, 80%, dan 100% tidak sesuai dengan perhitungan tersebut."
+  },
+  {
+    q: "Tujuan Verification and Validation (V&V) adalah...",
+    opts: [
+      "Menjamin software tidak memiliki defect sama sekali.",
+      "Menilai apakah software dibangun dengan benar dan sesuai tujuan atau kebutuhan.",
+      "Menggantikan seluruh proses konfigurasi.",
+      "Mempercepat penulisan kode tanpa pengujian.",
+      "Menghapus kebutuhan dokumentasi."
+    ],
+    correct: 1,
+    explain: "<strong>B (Benar):</strong> V&V menilai apakah software dibangun dengan benar dan sesuai tujuan atau kebutuhan.<br><strong>A, C, D, E (Salah):</strong> V&V tidak menjamin bebas defect, tidak menggantikan konfigurasi, tidak mempercepat kode tanpa pengujian, dan tidak menghapus dokumentasi."
+  },
+  {
+    q: "Inspeksi dokumen dan review kode termasuk...",
+    opts: [
+      "Dynamic testing",
+      "Static verification",
+      "Beta testing",
+      "Performance testing",
+      "Acceptance testing"
+    ],
+    correct: 1,
+    explain: "<strong>B (Benar):</strong> Inspeksi dokumen dan review kode adalah static verification karena tidak menjalankan program.<br><strong>A, C, D, E (Salah):</strong> Dynamic, beta, performance, dan acceptance testing melibatkan eksekusi atau penggunaan sistem."
+  },
+  {
+    q: "Proses memperoleh suatu ukuran disebut...",
+    opts: [
+      "Metric",
+      "Measure",
+      "Measurement",
+      "Baseline",
+      "Audit"
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Measurement adalah proses memperoleh suatu ukuran.<br><strong>A, B, D, E (Salah):</strong> Metric adalah ukuran untuk menilai atribut, measure adalah hasil ukuran, baseline adalah versi disetujui, dan audit adalah pemeriksaan."
+  },
+  {
+    q: "Perbedaan utama verification dan validation adalah...",
+    opts: [
+      "Verification menguji kebutuhan pengguna; validation menguji spesifikasi.",
+      "Keduanya memiliki tujuan yang sama persis.",
+      "Verification memastikan sesuai spesifikasi; validation memastikan sesuai kebutuhan pengguna.",
+      "Validation hanya dilakukan sebelum coding.",
+      "Verification hanya dilakukan setelah rilis."
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Verification sesuai spesifikasi; validation sesuai kebutuhan pengguna.<br><strong>A, B, D, E (Salah):</strong> A membalik definisi, B menyamakan keduanya, dan D atau E salah karena validation tidak hanya sebelum coding serta verification tidak hanya setelah rilis."
+  },
+  {
+    q: "SCM terutama berfungsi untuk...",
+    opts: [
+      "Menulis seluruh kode secara otomatis.",
+      "Menghapus kebutuhan pengujian.",
+      "Menggantikan manajemen proyek.",
+      "Mengidentifikasi, mengorganisasi, dan mengendalikan modifikasi software.",
+      "Menentukan harga produk software."
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> SCM mengidentifikasi, mengorganisasi, dan mengendalikan modifikasi software.<br><strong>A, B, C, E (Salah):</strong> SCM bukan penulis kode otomatis, bukan pengganti pengujian atau manajemen proyek, dan tidak menentukan harga produk."
+  },
+  {
+    q: "Contoh metric adalah...",
+    opts: [
+      "Jumlah baris kode",
+      "Jumlah error",
+      "Jumlah penguji",
+      "Number of errors found per person-hour",
+      "Jumlah modul"
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Number of errors found per person-hour adalah metric karena menghubungkan jumlah error dengan waktu kerja.<br><strong>A, B, C, E (Salah):</strong> Jumlah baris kode, jumlah error, jumlah penguji, dan jumlah modul hanyalah measure mentah, bukan metric yang membandingkan atribut."
+  },
+  {
+    q: "Software configuration mencakup...",
+    opts: [
+      "Hanya kode program.",
+      "Program, dokumen pendukung, dan data terkait.",
+      "Hanya dokumen desain.",
+      "Hanya data pengujian.",
+      "Hanya konfigurasi server."
+    ],
+    correct: 1,
+    explain: "<strong>B (Benar):</strong> Software configuration mencakup program, dokumen pendukung, dan data terkait.<br><strong>A, C, D, E (Salah):</strong> Konfigurasi software tidak hanya kode, dokumen desain, data pengujian, atau konfigurasi server."
+  },
+  {
+    q: "Dalam pengujian, successful test adalah test yang...",
+    opts: [
+      "Menemukan satu atau lebih error.",
+      "Tidak menemukan error sama sekali.",
+      "Berjalan paling cepat.",
+      "Tidak membutuhkan test case.",
+      "Dilakukan tanpa dokumentasi."
+    ],
+    correct: 0,
+    explain: "<strong>A (Benar):</strong> Successful test adalah test yang menemukan satu atau lebih error.<br><strong>B, C, D, E (Salah):</strong> Test yang tidak menemukan error belum tentu sukses, kecepatan bukan ukuran utama, dan test tetap membutuhkan test case serta dokumentasi."
+  },
+  {
+    q: "Fungsi version control adalah...",
+    opts: [
+      "Mencatat dan mengelola perubahan versi objek konfigurasi.",
+      "Menghapus semua versi lama secara otomatis.",
+      "Menggantikan seluruh proses SCM.",
+      "Menjalankan pengujian otomatis.",
+      "Menentukan kebutuhan pengguna."
+    ],
+    correct: 0,
+    explain: "<strong>A (Benar):</strong> Version control mencatat dan mengelola perubahan versi objek konfigurasi.<br><strong>B, C, D, E (Salah):</strong> Version control tidak menghapus versi lama otomatis, tidak menggantikan SCM, tidak menjalankan pengujian, dan tidak menentukan kebutuhan."
+  },
+  {
+    q: "Baseline adalah...",
+    opts: [
+      "Dokumen yang belum disetujui.",
+      "Produk atau spesifikasi yang telah disetujui dan hanya dapat diubah melalui prosedur formal.",
+      "Cabang pengembangan sementara.",
+      "Daftar seluruh bug.",
+      "Lingkungan pengujian."
+    ],
+    correct: 1,
+    explain: "<strong>B (Benar):</strong> Baseline adalah produk atau spesifikasi yang disetujui dan hanya diubah lewat prosedur formal.<br><strong>A, C, D, E (Salah):</strong> Baseline bukan dokumen belum disetujui, branch sementara, daftar bug, atau lingkungan pengujian."
+  },
+  {
+    q: "Memeriksa kesesuaian dokumen desain dengan spesifikasi termasuk...",
+    opts: [
+      "Validation",
+      "Dynamic testing",
+      "Verification",
+      "Configuration auditing",
+      "Regression testing"
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Memeriksa kesesuaian dokumen desain dengan spesifikasi adalah verification.<br><strong>A, B, D, E (Salah):</strong> Validation menguji kebutuhan pengguna, dynamic dan regression testing melibatkan eksekusi, dan configuration auditing memeriksa konfigurasi."
+  },
+  {
+    q: "Praktik SQA yang paling tepat untuk critical software adalah...",
+    opts: [
+      "Mengurangi dokumentasi agar cepat rilis.",
+      "Mengandalkan pengujian manual singkat.",
+      "Melewati review jika kode sudah berjalan.",
+      "Review atau audit ketat, verifikasi formal, dan dokumentasi rinci.",
+      "Menghindari verifikasi formal karena biaya tinggi."
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Critical software memerlukan review atau audit ketat, verifikasi formal, dan dokumentasi rinci.<br><strong>A, B, C, E (Salah):</strong> Mengurangi dokumentasi, pengujian singkat, melewati review, dan menghindari verifikasi formal justru meningkatkan risiko."
+  },
+  {
+    q: "Tujuan utama SCM adalah...",
+    opts: [
+      "Mengurangi jumlah pengembang.",
+      "Menghilangkan seluruh perubahan requirement.",
+      "Mengelola perubahan pada produk software.",
+      "Mempercepat kompilasi kode.",
+      "Menggantikan pengujian perangkat lunak."
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Tujuan SCM adalah mengelola perubahan pada produk software.<br><strong>A, B, D, E (Salah):</strong> SCM tidak mengurangi pengembang, tidak menghilangkan perubahan requirement, tidak mempercepat kompilasi, dan tidak menggantikan pengujian."
+  },
+  {
+    q: "Dalam rapat inspeksi, moderator bertugas...",
+    opts: [
+      "Menulis seluruh kode yang diperiksa.",
+      "Menggantikan peran penguji.",
+      "Memimpin rapat dan membantu pencatatan temuan atau error.",
+      "Menyetujui semua perubahan tanpa diskusi.",
+      "Menjalankan test case otomatis."
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Moderator memimpin rapat inspeksi dan membantu pencatatan temuan atau error.<br><strong>A, B, D, E (Salah):</strong> Moderator bukan penulis kode, bukan pengganti penguji, tidak menyetujui semua perubahan tanpa diskusi, dan tidak menjalankan test case otomatis."
+  },
+  {
+    q: "Jumlah panggilan help desk per tahun merupakan contoh...",
+    opts: [
+      "Product metric",
+      "Process metric",
+      "Project metric",
+      "HD Calls Density (HDD)",
+      "Error severity"
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Jumlah panggilan help desk per tahun adalah HD Calls Density (HDD).<br><strong>A, B, C, E (Salah):</strong> HDD bukan product, process, atau project metric umum dan bukan error severity."
+  },
+  {
+    q: "Usability termasuk...",
+    opts: [
+      "Process metric",
+      "Product metric",
+      "Project metric",
+      "Software failure metric",
+      "Configuration metric"
+    ],
+    correct: 1,
+    explain: "<strong>B (Benar):</strong> Usability adalah product metric.<br><strong>A, C, D, E (Salah):</strong> Usability bukan process, project, failure, atau configuration metric."
+  },
+  {
+    q: "Peran Configuration Manager adalah...",
+    opts: [
+      "Menulis seluruh test case.",
+      "Menentukan bahasa pemrograman.",
+      "Mengelola anggaran proyek.",
+      "Memastikan prosedur perubahan konfigurasi diikuti.",
+      "Menghapus riwayat versi."
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Configuration Manager memastikan prosedur perubahan konfigurasi diikuti.<br><strong>A, B, C, E (Salah):</strong> Configuration Manager tidak menulis semua test case, menentukan bahasa, mengelola anggaran, atau menghapus riwayat versi."
+  },
+  {
+    q: "Efektivitas metode pengembangan paling tepat dinilai menggunakan...",
+    opts: [
+      "Product metrics",
+      "Project metrics",
+      "Process metrics",
+      "Software failure metrics",
+      "HD Calls Density"
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Efektivitas metode pengembangan dinilai dengan process metrics.<br><strong>A, B, D, E (Salah):</strong> Product metrics mengukur produk, project metrics mengukur proyek, failure metrics mengukur kegagalan, dan HDD mengukur panggilan help desk."
+  },
+  {
+    q: "Manakah yang merupakan ukuran aktivitas proses testing?",
+    opts: [
+      "Number of test cases executed",
+      "Jumlah fitur produk",
+      "Jumlah pengguna aktif",
+      "Jumlah bug yang dilaporkan pengguna",
+      "Jumlah baris dokumentasi"
+    ],
+    correct: 0,
+    explain: "<strong>A (Benar):</strong> Number of test cases executed mengukur aktivitas proses testing.<br><strong>B, C, D, E (Salah):</strong> Jumlah fitur, pengguna aktif, bug pengguna, dan baris dokumentasi bukan ukuran aktivitas testing."
+  },
+  {
+    q: "Traceability matrix digunakan untuk...",
+    opts: [
+      "Melacak kebutuhan hingga implementasi dan pengujian.",
+      "Mengukur kecepatan eksekusi program.",
+      "Menghitung biaya proyek.",
+      "Menggantikan version control.",
+      "Menentukan jadwal sprint."
+    ],
+    correct: 0,
+    explain: "<strong>A (Benar):</strong> Traceability matrix melacak kebutuhan hingga implementasi dan pengujian.<br><strong>B, C, D, E (Salah):</strong> Traceability matrix bukan pengukur kecepatan, biaya, version control, atau jadwal sprint."
+  },
+  {
+    q: "Change control memastikan bahwa perubahan...",
+    opts: [
+      "Langsung diterapkan tanpa evaluasi.",
+      "Hanya dilakukan oleh satu orang.",
+      "Tidak perlu didokumentasikan.",
+      "Dievaluasi, disetujui, dan dilacak secara formal.",
+      "Selalu dibatalkan."
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Change control memastikan perubahan dievaluasi, disetujui, dan dilacak formal.<br><strong>A, B, C, E (Salah):</strong> Perubahan tidak boleh langsung diterapkan tanpa evaluasi, tidak harus oleh satu orang, tetap didokumentasikan, dan tidak selalu dibatalkan."
+  },
+  {
+    q: "Tantangan dukungan dan perbaikan defect pada software open-source adalah...",
+    opts: [
+      "Kode tidak dapat diperiksa siapa pun.",
+      "Tidak ada komunitas yang terlibat.",
+      "Perbaikan selalu dijamin dalam 24 jam.",
+      "Dukungan atau perbaikan bergantung pada komunitas sehingga bisa tidak pasti.",
+      "Semua defect otomatis diperbaiki oleh vendor."
+    ],
+    correct: 3,
+    explain: "<strong>D (Benar):</strong> Dukungan atau perbaikan defect open-source bergantung pada komunitas sehingga bisa tidak pasti.<br><strong>A, B, C, E (Salah):</strong> Kode open-source dapat diperiksa, komunitas bisa terlibat, perbaikan tidak dijamin 24 jam, dan vendor tidak otomatis memperbaiki semua defect."
+  },
+  {
+    q: "Manakah yang merupakan sumber perubahan kebutuhan software?",
+    opts: [
+      "Perubahan kebutuhan bisnis atau pasar.",
+      "Jumlah baris kode yang tetap.",
+      "Warna editor kode.",
+      "Jumlah penguji yang tidak berubah.",
+      "Kapasitas hard disk server."
+    ],
+    correct: 0,
+    explain: "<strong>A (Benar):</strong> Perubahan kebutuhan bisnis atau pasar adalah sumber perubahan kebutuhan.<br><strong>B, C, D, E (Salah):</strong> Jumlah baris kode, warna editor, jumlah penguji, dan kapasitas hard disk bukan sumber perubahan kebutuhan."
+  },
+  {
+    q: "Memastikan antarmuka memenuhi kebutuhan pengguna saat pengujian termasuk...",
+    opts: [
+      "Verification",
+      "Static analysis",
+      "Validation",
+      "Configuration management",
+      "Regression testing"
+    ],
+    correct: 2,
+    explain: "<strong>C (Benar):</strong> Memastikan antarmuka memenuhi kebutuhan pengguna saat pengujian adalah validation.<br><strong>A, B, D, E (Salah):</strong> Verification memeriksa spesifikasi, static analysis menganalisis kode, configuration management mengelola perubahan, dan regression testing menguji kemunculan kembali defect."
   }
 ];
 
-const PREDICTION_QUESTIONS = [
-  {
-    q: "Naive Bayes disebut naive karena ...",
-    opts: [
-      "Tidak menggunakan data untuk belajar",
-      "Menganggap semua fitur saling independen",
-      "Hanya bisa digunakan untuk data angka",
-      "Selalu menghasilkan akurasi tinggi",
-      "Tidak memiliki proses training"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Naive Bayes mengasumsikan setiap fitur saling independen, asumsi inilah yang dianggap 'naive'.<br><strong>A, C, D, E (Salah):</strong> Naive Bayes tetap memakai data, tidak hanya untuk angka, tidak menjamin akurasi tinggi, dan tetap memiliki proses training."
-  },
-  {
-    q: "Naive Bayes termasuk jenis algoritma...",
-    opts: [
-      "Clustering",
-      "Regression",
-      "Classification",
-      "Dimensionality reduction",
-      "Reinforcement learning"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Naive Bayes adalah algoritma klasifikasi yang menghitung probabilitas kelas berdasarkan fitur.<br><strong>A, B, D, E (Salah):</strong> Naive Bayes bukan clustering, regresi, reduksi dimensi, maupun reinforcement learning."
-  },
-  {
-    q: "Naive Bayes cocok digunakan pada tugas seperti...",
-    opts: [
-      "Sorting data",
-      "Text classification",
-      "Image compression",
-      "Clustering pelanggan",
-      "Pembersihan data"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Naive Bayes sangat populer untuk text classification seperti spam filtering dan analisis sentimen.<br><strong>A, C, D, E (Salah):</strong> Sorting, kompresi gambar, clustering pelanggan, dan pembersihan data bukan tugas utama Naive Bayes."
-  },
-  {
-    q: "Tujuan utama SVM adalah...",
-    opts: [
-      "Mengelompokkan data ke dalam cluster",
-      "Mencari garis/pemilah yang memiliki margin terbesar",
-      "Mengurangi dimensi data",
-      "Mengacak data sebelum training",
-      "Menghitung probabilitas setiap kelas"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> SVM mencari hyperplane pemisah terbaik dengan margin terbesar antar kelas.<br><strong>A, C, D, E (Salah):</strong> SVM bukan clustering, bukan reduksi dimensi, bukan pengacak data, dan bukan penghitung probabilitas seperti Naive Bayes."
-  },
-  {
-    q: "Pada SVM, margin adalah...",
-    opts: [
-      "Jarak antara titik data dalam kelas yang sama",
-      "Jarak antara dua titik data terdekat",
-      "Jarak antara hyperplane dan titik data terdekat dari masing-masing kelas",
-      "Lebar dataset",
-      "Selisih antara nilai fitur"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Margin adalah jarak antara hyperplane dan titik data terdekat dari masing-masing kelas (support vector).<br><strong>A, B, D, E (Salah):</strong> Definisi pada opsi lain tidak menggambarkan margin SVM."
-  },
-  {
-    q: "SVM sering menggunakan kernel untuk...",
-    opts: [
-      "Mengurangi jumlah fitur",
-      "Menghapus outlier",
-      "Memetakan data ke ruang berdimensi lebih tinggi",
-      "Menentukan nilai learning rate",
-      "Membuat data menjadi lebih kecil"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Kernel memetakan data ke ruang berdimensi lebih tinggi agar dapat dipisahkan secara linear.<br><strong>A, B, D, E (Salah):</strong> Kernel bukan untuk mengurangi fitur, menghapus outlier, menentukan learning rate, atau memperkecil data."
-  },
-  {
-    q: "Struktur dasar dari deep learning adalah...",
-    opts: [
-      "Decision tree",
-      "K-means cluster",
-      "Neural network dengan banyak layer",
-      "Hash table",
-      "Stack dan queue"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Deep learning dibangun dari neural network dengan banyak layer (deep neural network).<br><strong>A, B, D, E (Salah):</strong> Decision tree, K-Means, hash table, dan stack/queue bukan struktur dasar deep learning."
-  },
-  {
-    q: "Proses menyesuaikan bobot dalam neural network dilakukan melalui...",
-    opts: [
-      "Data compression",
-      "Backpropagation",
-      "Sorting",
-      "Encryption",
-      "Clustering"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Backpropagation menghitung gradien error dan menyesuaikan bobot jaringan.<br><strong>A, C, D, E (Salah):</strong> Kompresi data, sorting, enkripsi, dan clustering tidak menyesuaikan bobot neural network."
-  },
-  {
-    q: "Layer yang digunakan untuk memproses data gambar dalam deep learning adalah...",
-    opts: [
-      "Convolutional layer",
-      "Recurrent layer",
-      "Dropout layer",
-      "Fully connected layer",
-      "Pooling layer"
-    ],
-    correct: 0,
-    explain: "<strong>A (Benar):</strong> Convolutional layer mengekstraksi fitur spasial dari gambar menggunakan filter.<br><strong>B, C, D, E (Salah):</strong> Recurrent layer untuk data sekuensial, dropout untuk regularisasi, fully connected untuk keputusan akhir, dan pooling untuk downsampling."
-  },
-  {
-    q: "Salah satu fungsi activation function adalah...",
-    opts: [
-      "Menghapus data yang tidak diperlukan",
-      "Menentukan ukuran dataset",
-      "Menambahkan non-linearitas pada model",
-      "Mengurutkan input",
-      "Mengubah data menjadi gambar"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Activation function menambahkan non-linearitas sehingga model dapat mempelajari hubungan yang kompleks.<br><strong>A, B, D, E (Salah):</strong> Activation function tidak menghapus data, menentukan ukuran dataset, mengurutkan input, atau mengubah data menjadi gambar."
-  },
-  {
-    q: "Tujuan utama dari convolution layer adalah...",
-    opts: [
-      "Menghapus noise pada gambar",
-      "Mengekstraksi fitur dari input",
-      "Mengacak urutan piksel",
-      "Mengurangi ukuran dataset",
-      "Mengubah gambar menjadi teks"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Convolution layer mengekstraksi fitur penting dari input melalui operasi konvolusi.<br><strong>A, C, D, E (Salah):</strong> Tujuan utamanya bukan menghapus noise, mengacak piksel, mengurangi dataset, atau mengubah gambar menjadi teks."
-  },
-  {
-    q: "Filter atau kernel pada CNN berfungsi untuk...",
-    opts: [
-      "Membuat data lebih besar",
-      "Menjalankan operasi logika",
-      "Menyapu input untuk menghasilkan feature map",
-      "Mengganti warna gambar",
-      "Menghapus piksel gelap"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Filter menyapu input dan menghasilkan feature map yang merangkum pola tertentu.<br><strong>A, B, D, E (Salah):</strong> Filter tidak membesarkan data, menjalankan operasi logika, mengganti warna, atau menghapus piksel gelap."
-  },
-  {
-    q: "Layer yang biasanya digunakan untuk mengurangi ukuran feature map adalah...",
-    opts: [
-      "ReLU layer",
-      "Dense layer",
-      "Pooling layer",
-      "Batch normalization",
-      "Dropout"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Pooling layer mengurangi dimensi feature map melalui operasi seperti max pooling atau average pooling.<br><strong>A, B, D, E (Salah):</strong> ReLU, dense, batch normalization, dan dropout bukan layer untuk mengurangi ukuran feature map."
-  },
-  {
-    q: "Salah satu fungsi ReLU (Rectified Linear Unit) dalam CNN adalah...",
-    opts: [
-      "Mengubah gambar menjadi grayscale",
-      "Menambahkan linearitas pada model",
-      "Membuat training lebih lambat",
-      "Menambahkan non-linearitas",
-      "Menghapus dua piksel setiap iterasi"
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> ReLU menambahkan non-linearitas dengan mempertahankan nilai positif dan menjadikan nilai negatif nol.<br><strong>A, B, C, E (Salah):</strong> ReLU tidak mengubah gambar menjadi grayscale, tidak menambah linearitas, tidak sengaja memperlambat training, dan tidak menghapus piksel."
-  },
-  {
-    q: "K-Means merupakan algoritma...",
-    opts: [
-      "Classification",
-      "Regression",
-      "Clustering",
-      "Dimensionality reduction",
-      "Reinforcement learning"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> K-Means adalah algoritma clustering yang mengelompokkan data berdasarkan kedekatan ke centroid.<br><strong>A, B, D, E (Salah):</strong> K-Means bukan klasifikasi, regresi, reduksi dimensi, atau reinforcement learning."
-  },
-  {
-    q: "Dalam K-Means, nilai K menyatakan...",
-    opts: [
-      "Jumlah iterasi",
-      "Jumlah jarak yang dihitung",
-      "Jumlah cluster yang ingin dibentuk",
-      "Jumlah fitur dalam dataset",
-      "Jumlah centroid awal"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> K menyatakan jumlah cluster yang ingin dibentuk.<br><strong>A, B, D, E (Salah):</strong> K bukan jumlah iterasi, jumlah jarak, jumlah fitur, dan bukan sekadar jumlah centroid awal."
-  },
-  {
-    q: "Langkah utama dalam K-Means adalah...",
-    opts: [
-      "Menentukan bobot model",
-      "Menghitung probabilitas kelas",
-      "Memperbarui posisi centroid",
-      "Menghapus data outlier",
-      "Meningkatkan ukuran dataset"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> K-Means beriterasi dengan menugaskan data ke cluster terdekat lalu memperbarui posisi centroid.<br><strong>A, B, D, E (Salah):</strong> K-Means tidak memakai bobot model, probabilitas kelas, penghapusan outlier, atau penambahan dataset."
-  },
-  {
-    q: "K-Modes merupakan algoritma yang digunakan untuk...",
-    opts: [
-      "Data numerik",
-      "Data kontinu",
-      "Data kategorikal",
-      "Data gambar",
-      "Data time series"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> K-Modes dirancang untuk clustering data kategorikal.<br><strong>A, B, D, E (Salah):</strong> K-Modes bukan untuk data numerik, kontinu, gambar, atau time series."
-  },
-  {
-    q: "Dalam K-Modes, pusat cluster (mode) ditentukan berdasarkan...",
-    opts: [
-      "Nilai rata-rata",
-      "Nilai median",
-      "Nilai yang paling sering muncul",
-      "Nilai terkecil",
-      "Nilai terbesar"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Mode adalah nilai yang paling sering muncul pada suatu fitur kategorikal.<br><strong>A, B, D, E (Salah):</strong> Mean dan median dipakai K-Means, sedangkan nilai terkecil/terbesar bukan dasar penentuan mode."
-  },
-  {
-    q: "Perbedaan utama antara K-Means dan K-Modes adalah...",
-    opts: [
-      "K-Means untuk kategorikal, K-Modes untuk numerik",
-      "K-Means memakai mean, K-Modes memakai mode",
-      "K-Modes tidak menggunakan centroid",
-      "K-Modes tidak membutuhkan iterasi",
-      "K-Modes hanya untuk data gambar"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> K-Means menggunakan mean sebagai pusat cluster, sedangkan K-Modes menggunakan mode.<br><strong>A, C, D, E (Salah):</strong> Arahnya terbalik, K-Modes tetap memakai pusat cluster, tetap beriterasi, dan tidak khusus data gambar."
-  },
-  {
-    q: "K-Prototypes digunakan untuk mengelompokkan data dengan tipe...",
-    opts: [
-      "Hanya numerik",
-      "Hanya kategorikal",
-      "Time series",
-      "Gabungan numerik dan kategorikal",
-      "Data gambar"
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> K-Prototypes menangani data campuran, yaitu numerik dan kategorikal sekaligus.<br><strong>A, B, C, E (Salah):</strong> K-Prototypes tidak khusus numerik, kategorikal, time series, atau gambar."
-  },
-  {
-    q: "Perhitungan jarak dalam K-Prototypes merupakan kombinasi dari...",
-    opts: [
-      "Euclidean distance dan cosine similarity",
-      "Jarak numerik (misal Euclidean) dan dissimilarity kategorikal",
-      "Hamming distance dan Manhattan distance",
-      "Probabilitas dan entropi",
-      "Jarak Pearson dan chi-square"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> K-Prototypes menggabungkan jarak numerik (seperti Euclidean) dan dissimilarity untuk atribut kategorikal.<br><strong>A, C, D, E (Salah):</strong> Kombinasi pada opsi lain bukan rumus jarak K-Prototypes."
-  },
-  {
-    q: "Nilai parameter gamma pada K-Prototypes digunakan untuk...",
-    opts: [
-      "Mengatur jumlah cluster",
-      "Mengontrol pengaruh fitur kategorikal terhadap total jarak",
-      "Menghapus outlier",
-      "Menentukan pusat cluster secara otomatis",
-      "Mengurangi dimensi data sebelum clustering"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Gamma mengontrol seberapa besar pengaruh fitur kategorikal terhadap total jarak.<br><strong>A, C, D, E (Salah):</strong> Gamma bukan pengatur jumlah cluster, penghapus outlier, penentu centroid otomatis, atau reduksi dimensi."
-  },
-  {
-    q: "Silhouette score digunakan untuk mengukur...",
-    opts: [
-      "Akurasi model klasifikasi",
-      "Kualitas hasil clustering",
-      "Jumlah fitur pada data",
-      "Waktu komputasi model",
-      "Ukuran dataset"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Silhouette score mengukur seberapa baik objek berada dalam cluster-nya dibanding cluster lain.<br><strong>A, C, D, E (Salah):</strong> Silhouette bukan metrik akurasi klasifikasi, jumlah fitur, waktu komputasi, atau ukuran dataset."
-  },
-  {
-    q: "Nilai silhouette score berada pada rentang...",
-    opts: [
-      "0 sampai 100",
-      "-10 sampai 10",
-      "-1 sampai 1",
-      "1 sampai 10",
-      "0 sampai 1 saja"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Silhouette score berada pada rentang -1 sampai 1.<br><strong>A, B, D, E (Salah):</strong> Rentang pada opsi lain tidak sesuai definisi silhouette score."
-  },
-  {
-    q: "Jika silhouette score mendekati 1, hal ini menunjukkan bahwa...",
-    opts: [
-      "Cluster tumpang tindih dan tidak jelas",
-      "Data tidak layak untuk clustering",
-      "Pengelompokan sangat baik dan antar-cluster terpisah jelas",
-      "Cluster terlalu sedikit",
-      "Hanya bekerja untuk algoritma K-Means"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Nilai mendekati 1 berarti titik data cocok dengan cluster-nya dan cluster terpisah jelas.<br><strong>A, B, D, E (Salah):</strong> Nilai mendekati 1 bukan tanda cluster tumpang tindih, data tidak layak, cluster terlalu sedikit, atau khusus K-Means."
-  },
-  {
-    q: "Algoritma genetika terinspirasi dari...",
-    opts: [
-      "Teori graf",
-      "Evolusi biologis",
-      "Statistik deskriptif",
-      "Teori jaringan",
-      "Kriptografi klasik"
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Algoritma genetika terinspirasi dari proses evolusi biologis seperti seleksi dan pewarisan sifat.<br><strong>A, C, D, E (Salah):</strong> Algoritma genetika tidak berasal dari teori graf, statistik deskriptif, teori jaringan, atau kriptografi klasik."
-  },
-  {
-    q: "Proses untuk memilih individu terbaik dari populasi disebut...",
-    opts: [
-      "Mutation",
-      "Initialization",
-      "Selection",
-      "Crossover",
-      "Evaluation"
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Selection memilih individu terbaik berdasarkan nilai fitness untuk dijadikan parent.<br><strong>A, B, D, E (Salah):</strong> Mutation mengubah gen, initialization membentuk populasi awal, crossover menyilangkan parent, dan evaluation menghitung fitness."
-  },
-  {
-    q: "Dalam CNN, apa fungsi utama dari Convolutional Layer?",
-    opts: [
-      "Mengekstraksi fitur menggunakan filter atau kernel",
-      "Menghentikan proses pembelajaran.",
-      "Mengurangi ukuran dataset dari proses preprocessing.",
-      "Menghapus noise dari seluruh data secara otomatis.",
-      "Mengubah hasil prediksi menjadi label."
-    ],
-    correct: 0,
-    explain: "<strong>A (Benar):</strong> Convolutional layer mengekstraksi fitur menggunakan filter atau kernel.<br><strong>B, C, D, E (Salah):</strong> Layer ini tidak menghentikan pembelajaran, tidak mengurangi dataset, tidak menghapus noise otomatis, dan tidak mengubah prediksi menjadi label."
-  },
-  {
-    q: "Apa fungsi Pooling Layer dalam CNN?",
-    opts: [
-      "Menambahkan jumlah neuron pada setiap layer.",
-      "Mengurangi dimensi feature map.",
-      "Menghitung nilai loss function.",
-      "Mengubah CNN menjadi LSTM.",
-      "Memperbesar resolusi gambar."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Pooling layer mengurangi dimensi feature map sehingga komputasi lebih efisien.<br><strong>A, C, D, E (Salah):</strong> Pooling tidak menambah neuron, tidak menghitung loss, tidak mengubah CNN menjadi LSTM, dan tidak memperbesar resolusi."
-  },
-  {
-    q: "Dalam kasus prediksi harga saham berdasarkan data historis harian, arsitektur Deep Learning manakah yang paling sesuai untuk mempelajari pola temporal?",
-    opts: [
-      "CNN yang hanya menggunakan filter spasial.",
-      "LSTM.",
-      "Decision Tree.",
-      "Naive Bayes.",
-      "K-Means."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> LSTM cocok mempelajari pola temporal pada data historis berurutan.<br><strong>A, C, D, E (Salah):</strong> CNN spasial, Decision Tree, Naive Bayes, dan K-Means bukan pilihan terbaik untuk pola temporal."
-  },
-  {
-    q: "Apa fungsi Cell State dalam arsitektur LSTM?",
-    opts: [
-      "Menyimpan dan membawa informasi sepanjang urutan pemrosesan.",
-      "Menghitung jumlah neuron pada hidden layer.",
-      "Menghapus seluruh informasi dari timestep sebelumnya.",
-      "Mengukur akurasi model pada data testing.",
-      "Mengubah data sekuensial menjadi gambar."
-    ],
-    correct: 0,
-    explain: "<strong>A (Benar):</strong> Cell state menyimpan dan membawa informasi sepanjang urutan pemrosesan.<br><strong>B, C, D, E (Salah):</strong> Cell state tidak menghitung neuron, tidak menghapus semua informasi, tidak mengukur akurasi, dan tidak mengubah data menjadi gambar."
-  },
-  {
-    q: "Apa fungsi Dropout dalam Deep Learning?",
-    opts: [
-      "Menambahkan neuron baru pada setiap iterasi.",
-      "Menonaktifkan sebagian neuron secara acak selama training.",
-      "Mengubah model supervised learning menjadi unsupervised learning.",
-      "Menghapus seluruh bobot model secara permanen.",
-      "Meningkatkan ukuran dataset secara otomatis yang akan digunakan pada proses training."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Dropout menonaktifkan sebagian neuron secara acak selama training untuk mencegah overfitting.<br><strong>A, C, D, E (Salah):</strong> Dropout tidak menambah neuron, tidak mengubah jenis learning, tidak menghapus bobot permanen, dan tidak menambah dataset."
-  },
-  {
-    q: "Suatu model klasifikasi biner menghasilkan Confusion Matrix dengan rincian, True Positive (TP) sebanyak 45, False Positive (FP) sebanyak 15, False Negative (FN) sebanyak 10, dan True Negative (TN) sebanyak 30. Berapakah nilai Presisi dari model tersebut?",
-    opts: [
-      "0.45.",
-      "0.82.",
-      "0.75.",
-      "0.60.",
-      "0.90."
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Precision = TP / (TP + FP) = 45 / (45 + 15) = 0,75.<br><strong>A, B, D, E (Salah):</strong> Nilai-nilai lain tidak sesuai hasil perhitungan presisi tersebut."
-  },
-  {
-    q: "Dalam pengembangan model kecerdasan buatan untuk mendeteksi kanker ganas dari hasil pemindaian medis, kesalahan paling fatal terjadi apabila pasien yang sebenarnya menderita kanker justru diprediksi sehat (False Negative). Metrik evaluasi manakah yang harus paling diprioritaskan untuk dimaksimalkan pada kasus ini?",
-    opts: [
-      "MSE.",
-      "F1-Score.",
-      "Recall.",
-      "Presisi.",
-      "Akurasi."
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Recall tinggi meminimalkan False Negative, yaitu pasien kanker yang terlewat diprediksi sehat.<br><strong>A, B, D, E (Salah):</strong> MSE bukan metrik klasifikasi, sedangkan F1-Score, presisi, dan akurasi tidak sefokus recall dalam menekan False Negative."
-  },
-  {
-    q: "Apa fungsi validation set dalam pengembangan model?",
-    opts: [
-      "Digunakan untuk meningkatkan jumlah gambar secara otomatis.",
-      "Digunakan untuk mengevaluasi model selama pengembangan dan membantu pemilihan hyperparameter.",
-      "Digunakan untuk memperbarui bobot model pada setiap iterasi seperti training set.",
-      "Digunakan sebagai pengganti seluruh training set.",
-      "Digunakan hanya untuk menyimpan hasil prediksi akhir."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Validation set mengevaluasi model selama pengembangan dan membantu pemilihan hyperparameter.<br><strong>A, C, D, E (Salah):</strong> Validation set bukan augmentasi, bukan untuk memperbarui bobot, bukan pengganti training set, dan bukan penyimpan prediksi."
-  },
-  {
-    q: "Apa fungsi Forget Gate pada arsitektur LSTM?",
-    opts: [
-      "Menghitung jumlah layer pada jaringan.",
-      "Mengubah input menjadi gambar.",
-      "Menghasilkan label klasifikasi secara langsung.",
-      "Menghapus seluruh informasi dari memory cell.",
-      "Menentukan informasi mana dari cell state sebelumnya yang perlu dipertahankan atau dilupakan."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Forget gate menentukan informasi dari cell state sebelumnya yang perlu dipertahankan atau dilupakan.<br><strong>A, B, C, D (Salah):</strong> Forget gate tidak menghitung layer, tidak mengubah input menjadi gambar, tidak menghasilkan label, dan tidak menghapus semua informasi."
-  },
-  {
-    q: "Apa yang dimaksud dengan Stride dalam Convolutional Layer?",
-    opts: [
-      "Jumlah epoch dalam proses training.",
-      "Jarak pergeseran kernel pada setiap langkah operasi konvolusi.",
-      "Ukuran gambar yang digunakan sebagai input.",
-      "Jumlah filter yang digunakan dalam CNN.",
-      "Jumlah neuron pada output layer."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Stride adalah jarak pergeseran kernel pada setiap langkah operasi konvolusi.<br><strong>A, C, D, E (Salah):</strong> Stride bukan jumlah epoch, ukuran gambar input, jumlah filter, atau jumlah neuron output."
-  },
-  {
-    q: "Apa fungsi utama Convolutional Neural Network (CNN)?",
-    opts: [
-      "Mengolah data sekuensial berdasarkan urutan waktu.",
-      "Mengubah data teks menjadi data numerik secara otomatis tanpa preprocessing.",
-      "Melakukan pengolahan dan ekstraksi fitur dari data, khususnya gambar.",
-      "Menghitung hubungan korelasi antarvariabel.",
-      "Mengelola transaksi dalam database."
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> CNN melakukan pengolahan dan ekstraksi fitur dari data, khususnya gambar.<br><strong>A, B, D, E (Salah):</strong> CNN bukan pengolah data sekuensial waktu, bukan konverter teks otomatis, bukan penghitung korelasi, dan bukan pengelola transaksi."
-  },
-  {
-    q: "Seorang peneliti ingin mengembangkan sistem pengenalan objek dari gambar CCTV dan sistem prediksi jumlah pengunjung berdasarkan data historis per jam. Kombinasi algoritma manakah yang paling sesuai?",
-    opts: [
-      "CNN untuk kedua tugas karena seluruh data dapat dianggap sebagai gambar.",
-      "CNN untuk pengenalan objek dan LSTM untuk prediksi jumlah pengunjung.",
-      "LSTM untuk pengenalan objek dan CNN untuk prediksi jumlah pengunjung.",
-      "Keduanya menggunakan algoritma K-Means.",
-      "LSTM untuk kedua tugas karena seluruh data memiliki pola."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> CNN cocok untuk pengenalan objek pada gambar, sedangkan LSTM cocok untuk data sekuensial per jam.<br><strong>A, C, D, E (Salah):</strong> CNN tidak ideal untuk deret waktu, LSTM tidak ideal untuk gambar, dan K-Means bukan untuk tugas supervised tersebut."
-  },
-  {
-    q: "Apa yang membedakan Deep Learning dari Machine Learning tradisional?",
-    opts: [
-      "Deep Learning tidak membutuhkan data pelatihan.",
-      "Deep Learning selalu menghasilkan akurasi 100%.",
-      "Deep Learning hanya dapat digunakan untuk klasifikasi.",
-      "Deep Learning menggunakan jaringan saraf dengan banyak lapisan untuk mempelajari representasi fitur secara otomatis.",
-      "Deep Learning hanya dapat digunakan untuk data numerik."
-    ],
-    correct: 3,
-    explain: "<strong>D (Benar):</strong> Deep Learning memakai jaringan saraf berlapis banyak untuk mempelajari representasi fitur secara otomatis.<br><strong>A, B, C, E (Salah):</strong> Deep Learning tetap butuh data, tidak menjamin akurasi 100%, tidak hanya untuk klasifikasi, dan tidak hanya untuk data numerik."
-  },
-  {
-    q: "Dalam arsitektur LSTM, terdapat tiga gate utama. Manakah kombinasi yang benar?",
-    opts: [
-      "Convolution Gate, Pooling Gate, Output Gate.",
-      "Input Gate, Hidden Gate, Activation Gate.",
-      "Forget Gate, Kernel Gate, Memory Gate.",
-      "Update Gate, Filter Gate, Output Gate.",
-      "Input Gate, Output Gate, Forget Gate."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Tiga gate utama LSTM adalah input gate, output gate, dan forget gate.<br><strong>A, B, C, D (Salah):</strong> Kombinasi gate pada opsi lain tidak sesuai arsitektur standar LSTM."
-  },
-  {
-    q: "Apa fungsi utama dari Activation Function dalam neural network?",
-    opts: [
-      "Menghentikan proses training dan testing.",
-      "Mengubah data menjadi format gambar.",
-      "Memperkenalkan sifat non-linearitas ke dalam jaringan saraf.",
-      "Menghapus seluruh bobot pada neural network pada input, hidden, dan output layer.",
-      "Mengurangi jumlah data pelatihan, validasi, dan pengujian dalam neural network."
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Activation function memperkenalkan non-linearitas ke dalam jaringan saraf.<br><strong>A, B, D, E (Salah):</strong> Activation function tidak menghentikan training, tidak mengubah format gambar, tidak menghapus bobot, dan tidak mengurangi data."
-  },
-  {
-    q: "Sebuah perusahaan ingin memprediksi permintaan produk berdasarkan data penjualan harian selama lima tahun terakhir. Mengapa LSTM dapat menjadi pilihan yang sesuai?",
-    opts: [
-      "Karena LSTM dapat mempelajari pola temporal dan hubungan antara data pada timestep yang berbeda.",
-      "Karena LSTM hanya membutuhkan satu data untuk melakukan prediksi.",
-      "Karena LSTM hanya dapat digunakan untuk data kategorikal.",
-      "Karena LSTM selalu lebih akurat dibandingkan algoritma lainnya.",
-      "Karena LSTM tidak membutuhkan preprocessing data."
-    ],
-    correct: 0,
-    explain: "<strong>A (Benar):</strong> LSTM dapat mempelajari pola temporal dan hubungan antartimestep pada data penjualan historis.<br><strong>B, C, D, E (Salah):</strong> LSTM tidak hanya butuh satu data, tidak khusus kategorikal, tidak selalu paling akurat, dan tetap butuh preprocessing."
-  },
-  {
-    q: "Anda menguji algoritma K-Means dengan empat skenario jumlah klaster (k) dan mendapatkan nilai Davies-Bouldin Index (DBI): k = 2 sebesar 1,32; k = 3 sebesar 0,48; k = 4 sebesar 0,85; k = 5 sebesar 1,10. Berdasarkan metrik DBI, jumlah klaster manakah yang memberikan hasil pengelompokan paling optimal?",
-    opts: [
-      "k = 2, karena memiliki nilai DBI paling besar.",
-      "Semua nilai k sama baiknya karena DBI tidak mengukur kualitas pemisahan kluster.",
-      "k = 5, karena jumlah klaster terbanyak selalu menghasilkan segmentasi terbaik.",
-      "k = 4, karena nilainya paling mendekati angka (1,00).",
-      "k = 3, karena memiliki nilai DBI paling kecil (mendekati 0)."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> DBI semakin kecil semakin baik; k = 3 memiliki nilai terkecil (0,48) sehingga paling optimal.<br><strong>A, B, C, D (Salah):</strong> Nilai DBI besar tidak lebih baik, DBI mengukur kualitas pemisahan, dan jumlah cluster terbanyak tidak menjamin hasil terbaik."
-  },
-  {
-    q: "Seorang data scientist mengevaluasi model prediksi harga rumah dan menemukan bahwa nilai MSE (atau RMSE) jauh lebih tinggi dibandingkan nilai MAE. Apa penyebab paling umum dari perbedaan mencolok antara kedua metrik tersebut?",
-    opts: [
-      "Dataset memiliki beberapa kesalahan prediksi yang sangat besar (outlier), sehingga penaltinya membesar akibat proses pengkuadratan pada MSE.",
-      "Jumlah fitur yang digunakan lebih banyak daripada jumlah baris data.",
-      "Model mengalami underfitting secara merata di seluruh titik data.",
-      "Satuan pengukuran MAE menggunakan persentase sedangkan MSE menggunakan skala logaritmik.",
-      "Seluruh nilai prediksi model bernilai negatif."
-    ],
-    correct: 0,
-    explain: "<strong>A (Benar):</strong> MSE mengkuadratkan error sehingga outlier atau kesalahan besar mendapat penalti jauh lebih tinggi dibanding MAE.<br><strong>B, C, D, E (Salah):</strong> Perbedaan bukan karena jumlah fitur, underfitting merata, satuan persen/log, atau prediksi negatif."
-  },
-  {
-    q: "Apa fungsi Loss Function dalam proses training neural network?",
-    opts: [
-      "Menghentikan proses pembelajaran setelah satu epoch dalam proses pelatihan.",
-      "Menghapus data yang memiliki nilai kosong.",
-      "Mengukur tingkat kesalahan antara hasil prediksi dan hasil aktualnya.",
-      "Mengubah struktur dataset menjadi gambar.",
-      "Menentukan jumlah hidden layer secara otomatis."
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Loss function mengukur tingkat kesalahan antara hasil prediksi dan nilai aktual.<br><strong>A, B, D, E (Salah):</strong> Loss function tidak menghentikan training setelah satu epoch, tidak menghapus data kosong, tidak mengubah dataset, dan tidak menentukan hidden layer."
-  },
-  {
-    q: "Mengapa LSTM (Long Short-Term Memory) dikembangkan sebagai pengembangan dari Recurrent Neural Network (RNN)?",
-    opts: [
-      "Untuk mengatasi kesulitan mempelajari dependensi jangka panjang dan masalah vanishing gradient pada RNN.",
-      "Untuk mengurangi jumlah variabel dalam dataset.",
-      "Untuk mempercepat proses konversi gambar menjadi teks.",
-      "Untuk menggantikan seluruh algoritma CNN.",
-      "Untuk menghilangkan kebutuhan data training."
-    ],
-    correct: 0,
-    explain: "<strong>A (Benar):</strong> LSTM dikembangkan untuk mengatasi dependensi jangka panjang dan vanishing gradient pada RNN.<br><strong>B, C, D, E (Salah):</strong> LSTM bukan untuk mengurangi variabel, konversi gambar ke teks, menggantikan CNN, atau menghilangkan data training."
-  },
-  {
-    q: "Apa yang dimaksud dengan Epoch dalam proses pelatihan Deep Learning?",
-    opts: [
-      "Proses mengubah data training menjadi data testing.",
-      "Satu kali proses melewatkan seluruh data training melalui model.",
-      "Jumlah fitur yang digunakan dalam dataset.",
-      "Jumlah input, hidden, dan hidden layer dalam neural network ataupun deep learning.",
-      "Jumlah neuron dalam satu hidden layer yang menggunakan deep learning."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Epoch adalah satu kali proses melewatkan seluruh data training melalui model.<br><strong>A, C, D, E (Salah):</strong> Epoch bukan proses konversi data, bukan jumlah fitur, bukan jumlah layer, dan bukan jumlah neuron."
-  },
-  {
-    q: "Dalam evaluasi hasil pengelompokan (clustering), sebuah titik data memperoleh nilai Silhouette Score sebesar -0,55. Apa makna dari nilai negatif tersebut?",
-    opts: [
-      "Jumlah klaster (k) yang digunakan sudah pasti merupakan jumlah terbaik.",
-      "Titik data tersebut kemungkinan salah ditempatkan.",
-      "Struktur klaster memiliki pemisahan yang sempurna dan sangat optimal.",
-      "Algoritma clustering gagal memproses jarak Euclidean pada data tersebut.",
-      "Titik data tersebut berada tepat di pusat centroid klasternya sendiri."
-    ],
-    correct: 1,
-    explain: "<strong>B (Benar):</strong> Silhouette negatif berarti titik data lebih dekat ke cluster lain sehingga kemungkinan salah ditempatkan.<br><strong>A, C, D, E (Salah):</strong> Nilai negatif bukan tanda k optimal, pemisahan sempurna, kegagalan jarak, atau titik di pusat centroid."
-  },
-  {
-    q: "Apa yang dimaksud dengan Overfitting dalam Deep Learning?",
-    opts: [
-      "Model memiliki performa baik pada data baru, tetapi buruk pada data training.",
-      "Model tidak dapat melakukan proses training.",
-      "Model memiliki performa baik pada data training, tetapi buruk pada data baru.",
-      "Model memiliki performa buruk pada data training dan testing.",
-      "Model memiliki performa sama baik pada data training dan testing."
-    ],
-    correct: 2,
-    explain: "<strong>C (Benar):</strong> Overfitting terjadi saat model menghafal data training sehingga buruk pada data baru.<br><strong>A, B, D, E (Salah):</strong> Overfitting bukan kebalikannya, bukan kegagalan training, bukan buruk di keduanya, dan bukan performa seimbang."
-  },
-  {
-    q: "Dalam CNN, apa yang dimaksud dengan Kernel atau Filter?",
-    opts: [
-      "Algoritma untuk mengoptimalkan learning rate.",
-      "Kumpulan data yang digunakan untuk pelatihan dan pengujian model dalam deep learning.",
-      "Fungsi untuk menghitung akurasi model.",
-      "Lapisan yang digunakan untuk menyimpan hasil prediksi.",
-      "Matriks kecil yang bergerak pada input untuk mendeteksi pola atau fitur tertentu."
-    ],
-    correct: 4,
-    explain: "<strong>E (Benar):</strong> Kernel atau filter adalah matriks kecil yang bergerak pada input untuk mendeteksi pola atau fitur tertentu.<br><strong>A, B, C, D (Salah):</strong> Kernel bukan optimizer, bukan kumpulan data, bukan fungsi akurasi, dan bukan lapisan penyimpan prediksi."
-  },
-  {
-    q: "Jika sebuah CNN menggunakan terlalu banyak pooling secara berulang, apa dampak yang mungkin terjadi?",
-    opts: [
-      "Informasi spasial penting dapat hilang karena dimensi feature map terlalu kecil.",
-      "Ukuran feature map semakin besar.",
-      "Model selalu menghasilkan akurasi lebih tinggi.",
-      "Jumlah data training meningkat secara otomatis.",
-      "Model tidak membutuhkan convolutional layer lagi."
-    ],
-    correct: 0,
-    explain: "<strong>A (Benar):</strong> Pooling berulang memperkecil feature map sehingga informasi spasial penting bisa hilang.<br><strong>B, C, D, E (Salah):</strong> Feature map justru mengecil, akurasi tidak otomatis naik, data training tidak bertambah, dan convolutional layer tetap dibutuhkan."
-  }
-];
-
-const VERSIONS = {
-  quiz: {
-    label: 'Quiz Version',
-    questions: QUIZ_QUESTIONS
-  },
-  prediction: {
-    label: 'Prediction Version',
-    questions: PREDICTION_QUESTIONS
-  }
-};
-
-let activeVersion = 'quiz';
-let questions = VERSIONS[activeVersion].questions;
+let questions = QUIZ_QUESTIONS.slice();
 let current = 0;
 let score = 0;
 let answered = [];
 let shuffleMap = [];
+let lastRenderedIndex = null;
+let lastStats = { score: null, answered: null };
+let resultAnimation = null;
 let soundOn = true;
 let audioCtx = null;
 
 function getAudioCtx() {
   if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    audioCtx = new AudioCtx();
   }
-  if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
+
+function ensureAudioRunning(ctx, callback) {
+  if (ctx.state === 'running') {
+    callback();
+    return;
+  }
+  const resume = ctx.resume();
+  if (resume && typeof resume.then === 'function') {
+    resume.then(callback).catch(() => {});
+  } else {
+    callback();
+  }
+}
+
+function unlockAudio() {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const prime = () => {
+    const buffer = ctx.createBuffer(1, 1, 22050);
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    source.start(0);
+  };
+  if (ctx.state === 'running') {
+    prime();
+  } else {
+    ctx.resume().then(prime).catch(() => {});
+  }
+}
+
+['pointerdown', 'touchstart', 'keydown'].forEach(eventName => {
+  document.addEventListener(eventName, unlockAudio, { once: true, passive: true });
+});
 
 function playTone(freq, startTime, duration, type, gainPeak) {
   const ctx = getAudioCtx();
@@ -2155,18 +1764,24 @@ function playTone(freq, startTime, duration, type, gainPeak) {
 function playCorrectSound() {
   if (!soundOn) return;
   const ctx = getAudioCtx();
-  const t = ctx.currentTime;
-  playTone(523.25, t, 0.14, 'triangle', 0.18);
-  playTone(659.25, t + 0.08, 0.14, 'triangle', 0.18);
-  playTone(783.99, t + 0.16, 0.22, 'triangle', 0.2);
+  if (!ctx) return;
+  ensureAudioRunning(ctx, () => {
+    const t = ctx.currentTime;
+    playTone(523.25, t, 0.14, 'triangle', 0.18);
+    playTone(659.25, t + 0.08, 0.14, 'triangle', 0.18);
+    playTone(783.99, t + 0.16, 0.22, 'triangle', 0.2);
+  });
 }
 
 function playWrongSound() {
   if (!soundOn) return;
   const ctx = getAudioCtx();
-  const t = ctx.currentTime;
-  playTone(220, t, 0.16, 'sawtooth', 0.15);
-  playTone(164.81, t + 0.1, 0.22, 'sawtooth', 0.15);
+  if (!ctx) return;
+  ensureAudioRunning(ctx, () => {
+    const t = ctx.currentTime;
+    playTone(220, t, 0.16, 'sawtooth', 0.15);
+    playTone(164.81, t + 0.1, 0.22, 'sawtooth', 0.15);
+  });
 }
 
 function toggleSound() {
@@ -2174,8 +1789,13 @@ function toggleSound() {
   const toggle = document.getElementById('soundToggle');
   const label = document.getElementById('soundToggleLabel');
   toggle.classList.toggle('on', soundOn);
+  toggle.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  toggle.setAttribute('aria-label', soundOn ? 'Matikan suara' : 'Nyalakan suara');
   label.textContent = soundOn ? 'Suara On' : 'Suara Off';
-  if (soundOn) getAudioCtx();
+  if (soundOn) {
+    const ctx = getAudioCtx();
+    if (ctx && ctx.state !== 'running') ctx.resume();
+  }
 }
 
 function shuffleArray(arr) {
@@ -2195,57 +1815,8 @@ function getShuffledOrder(qIdx) {
   return shuffleMap[qIdx];
 }
 
-function updateVersionUI() {
-  const version = VERSIONS[activeVersion];
-  document.getElementById('modeTriggerLabel').textContent = version.label;
-  document.getElementById('modeTriggerCount').textContent = `${version.questions.length} Soal`;
-  document.querySelectorAll('.mode-option').forEach(option => {
-    const selected = option.dataset.version === activeVersion;
-    option.classList.toggle('selected', selected);
-    option.setAttribute('aria-selected', selected ? 'true' : 'false');
-  });
-  document.getElementById('resultVersion').textContent = `${version.label} — Hasil Kuis`;
-  document.getElementById('resultTotal').textContent = `/ ${version.questions.length}`;
-}
-
-function toggleModeMenu(event) {
-  if (event) event.stopPropagation();
-  const modeSwitch = document.getElementById('modeSwitch');
-  const isOpen = modeSwitch.classList.toggle('open');
-  document.getElementById('modeTrigger').setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-}
-
-function closeModeMenu() {
-  const modeSwitch = document.getElementById('modeSwitch');
-  if (!modeSwitch) return;
-  modeSwitch.classList.remove('open');
-  document.getElementById('modeTrigger').setAttribute('aria-expanded', 'false');
-}
-
-function selectVersion(versionKey) {
-  switchVersion(versionKey);
-  closeModeMenu();
-}
-
-function switchVersion(versionKey) {
-  if (!VERSIONS[versionKey]) return;
-  activeVersion = versionKey;
-  questions = shuffleArray(VERSIONS[versionKey].questions);
-  current = 0;
-  score = 0;
-  answered = [];
-  shuffleMap = [];
-  document.getElementById('resultArea').classList.add('hidden');
-  document.getElementById('quizArea').classList.remove('hidden');
-  updateVersionUI();
-  renderQuestionNav();
-  renderQuiz();
-  updateStats();
-}
-
 function init() {
   questions = shuffleArray(questions);
-  updateVersionUI();
   renderQuestionNav();
   renderQuiz();
   updateStats();
@@ -2254,7 +1825,7 @@ function init() {
 function renderQuestionNav() {
   const nav = document.getElementById('questionNav');
   nav.innerHTML = questions.map((_, i) =>
-    `<div class="nav-dot" onclick="goToQuestion(${i})" data-idx="${i}">${i + 1}</div>`
+    `<div class="nav-dot" role="button" tabindex="0" aria-label="Soal ${i + 1}" onclick="goToQuestion(${i})" data-idx="${i}">${i + 1}</div>`
   ).join('');
 }
 
@@ -2270,6 +1841,15 @@ function updateQuestionNav() {
       }
     }
   });
+
+  const nav = document.getElementById('questionNav');
+  if (nav.scrollWidth > nav.clientWidth + 2) {
+    const activeDot = nav.querySelector(`.nav-dot[data-idx="${current}"]`);
+    if (activeDot) {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      activeDot.scrollIntoView({ block: 'nearest', inline: 'center', behavior });
+    }
+  }
 }
 
 function goToQuestion(idx) {
@@ -2311,6 +1891,8 @@ function renderQuiz() {
   const q = questions[current];
   const userAns = answered[current];
   const order = getShuffledOrder(current);
+  const entering = lastRenderedIndex !== current;
+  lastRenderedIndex = current;
 
   const letters = ['A', 'B', 'C', 'D', 'E'];
 
@@ -2321,7 +1903,7 @@ function renderQuiz() {
       if (origIdx === q.correct) cls += ' correct';
       else if (origIdx === userAns) cls += ' wrong';
     }
-    return `<div class="${cls}" onclick="selectOption(${origIdx})" data-orig="${origIdx}" tabindex="0">
+    return `<div class="${cls}" onclick="selectOption(${origIdx})" data-orig="${origIdx}" tabindex="0" role="button"${userAns !== undefined ? ' aria-disabled="true"' : ''}>
       <div class="option-letter">${letters[displayIdx]}</div>
       <div class="option-text">${q.opts[origIdx]}</div>
     </div>`;
@@ -2331,7 +1913,7 @@ function renderQuiz() {
   const explainClass = userAns !== undefined ? (isCorrect ? 'correct' : 'wrong') : '';
 
   area.innerHTML = `
-    <div class="card">
+    <div class="card${entering ? ' is-entering' : ''}">
       <div class="card-header">
         <div class="question-number">Soal <span>${current + 1}</span> / ${questions.length}</div>
       </div>
@@ -2345,8 +1927,8 @@ function renderQuiz() {
     </div>
     <div class="nav">
       <button onclick="prevQuestion()" ${current === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-      <button class="primary" onclick="nextQuestion()" ${userAns === undefined ? 'disabled' : ''}>
-        ${current === questions.length - 1 ? 'Lihat Hasil' : 'Selanjutnya →'}
+      <button class="primary magnetic" onclick="nextQuestion()" ${userAns === undefined ? 'disabled' : ''}>
+        <span class="btn-label">${current === questions.length - 1 ? 'Lihat Hasil' : 'Selanjutnya <span class="btn-arrow">→</span>'}</span>
       </button>
     </div>
     <div class="keyboard-hint">
@@ -2397,42 +1979,118 @@ function updateStats() {
   const answeredCount = answered.filter(a => a !== undefined).length;
   const pct = Math.round((answeredCount / questions.length) * 100);
 
-  document.getElementById('currentStat').innerHTML = `${current + 1}<span style="font-size: 16px; color: var(--text-muted);">/${questions.length}</span>`;
-  document.getElementById('scoreStat').textContent = score;
-  document.getElementById('answeredStat').textContent = answeredCount;
+  document.getElementById('currentStat').innerHTML = `${current + 1}<span class="stat-denom">/${questions.length}</span>`;
+
+  const scoreEl = document.getElementById('scoreStat');
+  if (lastStats.score !== score) {
+    scoreEl.textContent = score;
+    if (lastStats.score !== null) bumpStat(scoreEl);
+    lastStats.score = score;
+  }
+
+  const answeredEl = document.getElementById('answeredStat');
+  if (lastStats.answered !== answeredCount) {
+    answeredEl.textContent = answeredCount;
+    if (lastStats.answered !== null) bumpStat(answeredEl);
+    lastStats.answered = answeredCount;
+  }
+
   document.getElementById('progressLabel').textContent = answeredCount === questions.length ? 'Selesai!' : 'Kemajuan';
   document.getElementById('progressPercent').textContent = `${pct}%`;
   document.getElementById('progressFill').style.width = `${pct}%`;
 }
 
+function bumpStat(element) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  element.classList.remove('bump');
+  void element.offsetWidth;
+  element.classList.add('bump');
+  element.addEventListener('animationend', () => element.classList.remove('bump'), { once: true });
+}
+
+function animateResult() {
+  if (resultAnimation) cancelAnimationFrame(resultAnimation);
+
+  const scoreEl = document.getElementById('scoreText');
+  const correctEl = document.getElementById('correctCount');
+  const wrongEl = document.getElementById('wrongCount');
+  const accuracyEl = document.getElementById('accuracy');
+  const ring = document.getElementById('scoreRing');
+  const targetScore = score;
+  const targetWrong = questions.length - score;
+  const targetPct = Math.round((targetScore / questions.length) * 100);
+
+  const paint = (value, percent, progress) => {
+    scoreEl.textContent = Math.round(value);
+    correctEl.textContent = Math.round(value);
+    wrongEl.textContent = Math.round(targetWrong * progress);
+    accuracyEl.textContent = `${Math.round(percent)}%`;
+    ring.style.setProperty('--score-pct', `${percent}%`);
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    scoreEl.textContent = targetScore;
+    correctEl.textContent = targetScore;
+    wrongEl.textContent = targetWrong;
+    accuracyEl.textContent = `${targetPct}%`;
+    ring.style.setProperty('--score-pct', `${targetPct}%`);
+    return;
+  }
+
+  const duration = 760;
+  const start = performance.now();
+  paint(0, 0, 0);
+
+  const frame = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    paint(targetScore * eased, targetPct * eased, eased);
+    if (progress < 1) {
+      resultAnimation = requestAnimationFrame(frame);
+    } else {
+      resultAnimation = null;
+    }
+  };
+
+  resultAnimation = requestAnimationFrame(frame);
+}
+
+function setQuizChrome(visible) {
+  ['.stats-bar', '.progress-section', '.nav-wrap'].forEach(selector => {
+    const element = document.querySelector(selector);
+    if (element) element.classList.toggle('hidden', !visible);
+  });
+}
+
 function showResult() {
   document.getElementById('quizArea').classList.add('hidden');
+  setQuizChrome(false);
   const resultArea = document.getElementById('resultArea');
-  resultArea.classList.remove('hidden');
+  resultArea.classList.remove('hidden', 'is-entering');
+  void resultArea.offsetWidth;
+  resultArea.classList.add('is-entering');
+  resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   const pct = Math.round((score / questions.length) * 100);
   const wrong = questions.length - score;
 
-  document.getElementById('scoreText').textContent = score;
-  document.getElementById('correctCount').textContent = score;
-  document.getElementById('wrongCount').textContent = wrong;
-  document.getElementById('accuracy').textContent = `${pct}%`;
+  animateResult();
+
+  const reviewBtn = document.getElementById('reviewWrongBtn');
+  if (reviewBtn) reviewBtn.classList.toggle('hidden', wrong === 0);
 
   const resultTitle = document.getElementById('resultTitle');
   const resultDesc = document.getElementById('resultDesc');
-  const isPrediction = activeVersion === 'prediction';
 
   if (pct >= 80) {
     resultTitle.textContent = 'Luar Biasa';
-    resultDesc.textContent = isPrediction
-      ? 'Prediksimu sangat tajam! Kamu siap menghadapi UAS Machine Learning dengan baik.'
-      : 'Kamu menguasai materi quiz Machine Learning dengan sangat baik. Pertahankan prestasimu!';
+    resultDesc.textContent = 'Kamu menguasai materi Manajemen Kualitas Perangkat Lunak dengan sangat baik. Pertahankan prestasimu!';
   } else if (pct >= 60) {
     resultTitle.textContent = 'Bagus Sekali';
-    resultDesc.textContent = 'Kamu sudah memahami konsep dasar Machine Learning. Terus belajar untuk meningkatkan pemahamanmu.';
+    resultDesc.textContent = 'Kamu sudah memahami konsep dasar SQA dan SCM. Terus belajar untuk meningkatkan pemahamanmu.';
   } else {
     resultTitle.textContent = 'Tetap Semangat';
-    resultDesc.textContent = 'Jangan menyerah! Review materi Machine Learning dan coba lagi untuk meningkatkan pemahamanmu.';
+    resultDesc.textContent = 'Jangan menyerah! Review materi SQA, SCM, dan pengujian, lalu coba lagi.';
   }
 
   document.getElementById('progressFill').style.width = '100%';
@@ -2441,26 +2099,49 @@ function showResult() {
 }
 
 function restartQuiz() {
+  if (resultAnimation) {
+    cancelAnimationFrame(resultAnimation);
+    resultAnimation = null;
+  }
   current = 0;
   score = 0;
   answered = [];
   shuffleMap = [];
+  lastRenderedIndex = null;
+  lastStats = { score: null, answered: null };
   questions = shuffleArray(questions);
   document.getElementById('resultArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.remove('is-entering');
   document.getElementById('quizArea').classList.remove('hidden');
+  setQuizChrome(true);
   renderQuiz();
   updateQuestionNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.addEventListener('click', (e) => {
-  const modeSwitch = document.getElementById('modeSwitch');
-  if (modeSwitch && !modeSwitch.contains(e.target)) closeModeMenu();
-});
+function reviewWrongAnswers() {
+  if (resultAnimation) {
+    cancelAnimationFrame(resultAnimation);
+    resultAnimation = null;
+  }
+  const target = answered.findIndex((a, i) => a !== questions[i].correct);
+  current = target === -1 ? 0 : target;
+  lastRenderedIndex = null;
+  document.getElementById('resultArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.remove('is-entering');
+  document.getElementById('quizArea').classList.remove('hidden');
+  setQuizChrome(true);
+  renderQuiz();
+  updateQuestionNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModeMenu();
-
-  if (document.getElementById('modeSwitch').classList.contains('open')) return;
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('option') || e.target.classList.contains('nav-dot'))) {
+    e.preventDefault();
+    e.target.click();
+    return;
+  }
 
   const key = e.key.toUpperCase();
 
@@ -2470,11 +2151,6 @@ document.addEventListener('keydown', (e) => {
     if (displayIdx < order.length) {
       const origIdx = order[displayIdx];
       selectOption(origIdx);
-      setTimeout(() => {
-        if (answered[current] !== undefined) {
-          nextQuestion();
-        }
-      }, 400);
     }
   }
 
@@ -2489,6 +2165,56 @@ document.addEventListener('keydown', (e) => {
     nextQuestion();
   }
 });
+
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resetMagnetic() {
+  document.querySelectorAll('.magnetic').forEach(button => {
+    button.style.setProperty('--mx', '0px');
+    button.style.setProperty('--my', '0px');
+    const label = button.querySelector('.btn-label');
+    if (label) {
+      label.style.setProperty('--lx', '0px');
+      label.style.setProperty('--ly', '0px');
+    }
+  });
+}
+
+if (finePointer && !reduceMotion) {
+  document.addEventListener('pointermove', (event) => {
+    document.querySelectorAll('.magnetic').forEach(button => {
+      if (button.disabled) return;
+      const rect = button.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      const distance = Math.hypot(dx, dy);
+      const radius = 140;
+      const label = button.querySelector('.btn-label');
+
+      if (distance < radius) {
+        const pull = 1 - distance / radius;
+        button.style.setProperty('--mx', `${(dx / radius) * 12 * pull}px`);
+        button.style.setProperty('--my', `${(dy / radius) * 12 * pull}px`);
+        if (label) {
+          label.style.setProperty('--lx', `${(dx / radius) * 5 * pull}px`);
+          label.style.setProperty('--ly', `${(dy / radius) * 5 * pull}px`);
+        }
+      } else {
+        button.style.setProperty('--mx', '0px');
+        button.style.setProperty('--my', '0px');
+        if (label) {
+          label.style.setProperty('--lx', '0px');
+          label.style.setProperty('--ly', '0px');
+        }
+      }
+    });
+  });
+  document.addEventListener('pointerleave', resetMagnetic);
+  window.addEventListener('blur', resetMagnetic);
+  window.addEventListener('scroll', resetMagnetic, { passive: true });
+}
 
 init();
 </script>
